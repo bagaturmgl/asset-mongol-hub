@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CamRouteImport } from './routes/cam'
 import { Route as ControllersRouteImport } from './routes/controllers'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as RslRouteImport } from './routes/rsl'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CamRoute = CamRouteImport.update({
+  id: '/cam',
+  path: '/cam',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ControllersRoute = ControllersRouteImport.update({
@@ -50,6 +56,7 @@ const UsersRoute = UsersRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cam': typeof CamRoute
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/rsl': typeof RslRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cam': typeof CamRoute
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/rsl': typeof RslRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cam': typeof CamRoute
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/rsl': typeof RslRoute
@@ -74,13 +83,15 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/controllers' | '/dashboard' | '/rsl' | '/users'
+  fullPaths:
+    '/' | '/auth' | '/cam' | '/controllers' | '/dashboard' | '/rsl' | '/users'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/controllers' | '/dashboard' | '/rsl' | '/users'
+  to: '/' | '/auth' | '/cam' | '/controllers' | '/dashboard' | '/rsl' | '/users'
   id:
     | '__root__'
     | '/'
     | '/auth'
+    | '/cam'
     | '/controllers'
     | '/dashboard'
     | '/rsl'
@@ -90,6 +101,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  CamRoute: typeof CamRoute
   ControllersRoute: typeof ControllersRoute
   DashboardRoute: typeof DashboardRoute
   RslRoute: typeof RslRoute
@@ -110,6 +122,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cam': {
+      id: '/cam'
+      path: '/cam'
+      fullPath: '/cam'
+      preLoaderRoute: typeof CamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/controllers': {
@@ -146,6 +165,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  CamRoute: CamRoute,
   ControllersRoute: ControllersRoute,
   DashboardRoute: DashboardRoute,
   RslRoute: RslRoute,

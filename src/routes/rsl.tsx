@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
+  Cctv,
   Atom,
   Cpu,
   Factory,
@@ -244,6 +245,11 @@ function RslPage() {
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <Atom className="size-4" /> RSEL
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/cam">
+                <Cctv className="size-4" /> CAM
+              </Link>
+            </Button>
           </nav>
         </div>
       </header>

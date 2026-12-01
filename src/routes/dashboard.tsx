@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Atom, Cpu, Factory, LayoutDashboard, List, Loader2 } from "lucide-react";
+import { Cctv, Atom, Cpu, Factory, LayoutDashboard, List, Loader2 } from "lucide-react";
 
 import { DeviceGroupPanel } from "@/components/DeviceGroupPanel";
 import { OfflineBanner } from "@/components/OfflineBanner";
@@ -19,7 +19,10 @@ export const Route = createFileRoute("/dashboard")({
           "Мэдрэгч ба хувиргагч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
       },
       { property: "og:title", content: "Хянах самбар | ХХХА Тоног төхөөрөмж бүртгэл" },
-      { property: "og:description", content: "Тоног төхөөрөмжийн тоо, төрөл, насжилтын нэгдсэн статистик." },
+      {
+        property: "og:description",
+        content: "Тоног төхөөрөмжийн тоо, төрөл, насжилтын нэгдсэн статистик.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -70,6 +73,11 @@ function DashboardPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/rsl">
                 <Atom className="size-4" /> RSEL
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/cam">
+                <Cctv className="size-4" /> CAM
               </Link>
             </Button>
           </nav>

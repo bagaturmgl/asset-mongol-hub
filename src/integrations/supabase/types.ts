@@ -14,6 +14,72 @@ export type Database = {
   }
   public: {
     Tables: {
+      cam_equipment: {
+        Row: {
+          cameras: number | null
+          channels: number | null
+          created_at: string
+          id: string
+          ip: string | null
+          kind: string
+          location: string | null
+          maintenance_history: string | null
+          manufacturer: string | null
+          model: string | null
+          network: string | null
+          notes: string | null
+          owner_code: string
+          port: number | null
+          serial: string | null
+          status: string
+          tag: string
+          updated_at: string
+          year: number | null
+        }
+        Insert: {
+          cameras?: number | null
+          channels?: number | null
+          created_at?: string
+          id?: string
+          ip?: string | null
+          kind: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          network?: string | null
+          notes?: string | null
+          owner_code: string
+          port?: number | null
+          serial?: string | null
+          status?: string
+          tag: string
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          cameras?: number | null
+          channels?: number | null
+          created_at?: string
+          id?: string
+          ip?: string | null
+          kind?: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          network?: string | null
+          notes?: string | null
+          owner_code?: string
+          port?: number | null
+          serial?: string | null
+          status?: string
+          tag?: string
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
       controllers: {
         Row: {
           ch_ai: number | null
@@ -426,7 +492,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "section_user" | "controller_editor" | "rsl_editor" | "editor"
+      app_role: "admin" | "section_user" | "controller_editor" | "rsl_editor" | "editor" | "cam_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -554,7 +620,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "section_user", "controller_editor", "rsl_editor", "editor"],
+      app_role: ["admin", "section_user", "controller_editor", "rsl_editor", "editor", "cam_editor"],
     },
   },
 } as const

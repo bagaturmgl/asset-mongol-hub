@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
+  Cctv,
   Atom,
   Cpu,
   Download,
@@ -95,7 +96,10 @@ export const Route = createFileRoute("/controllers")({
         content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
       },
       { property: "og:title", content: "DCS/PLC | ХХХА Тоног төхөөрөмж бүртгэл" },
-      { property: "og:description", content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт." },
+      {
+        property: "og:description",
+        content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -222,6 +226,11 @@ function ControllersPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/rsl">
                 <Atom className="size-4" /> RSEL
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/cam">
+                <Cctv className="size-4" /> CAM
               </Link>
             </Button>
           </nav>

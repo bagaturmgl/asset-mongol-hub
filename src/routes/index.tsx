@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const PAGE_SIZE = 50;
 const LIST_STATE_KEY = "equipment-list-state";
 import {
+  Cctv,
   Atom,
   Cpu,
   CircleHelp,
@@ -358,6 +359,11 @@ function Index() {
               <Button type="button" size="sm" variant="ghost" asChild>
                 <Link to="/rsl">
                   <Atom className="size-4" /> RSEL
+                </Link>
+              </Button>
+              <Button type="button" size="sm" variant="ghost" asChild>
+                <Link to="/cam">
+                  <Cctv className="size-4" /> CAM
                 </Link>
               </Button>
             </nav>
