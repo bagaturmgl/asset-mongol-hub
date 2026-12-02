@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
+  RadioTower,
   Atom,
   Cctv,
   ChevronDown,
@@ -247,6 +248,11 @@ function CamPage() {
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <Cctv className="size-4" /> CAM
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/rcg">
+                <RadioTower className="size-4" /> RCG
+              </Link>
+            </Button>
           </nav>
         </div>
       </header>

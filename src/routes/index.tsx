@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 const PAGE_SIZE = 50;
 const LIST_STATE_KEY = "equipment-list-state";
 import {
+  RadioTower,
   Cctv,
   Atom,
   Cpu,
@@ -364,6 +365,11 @@ function Index() {
               <Button type="button" size="sm" variant="ghost" asChild>
                 <Link to="/cam">
                   <Cctv className="size-4" /> CAM
+                </Link>
+              </Button>
+              <Button type="button" size="sm" variant="ghost" asChild>
+                <Link to="/rcg">
+                  <RadioTower className="size-4" /> RCG
                 </Link>
               </Button>
             </nav>

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
-import { Cctv, Atom, Cpu, Factory, LayoutDashboard, List, Loader2 } from "lucide-react";
+import { RadioTower, Cctv, Atom, Cpu, Factory, LayoutDashboard, List, Loader2 } from "lucide-react";
 
 import { DeviceGroupPanel } from "@/components/DeviceGroupPanel";
 import { OfflineBanner } from "@/components/OfflineBanner";
@@ -78,6 +78,11 @@ function DashboardPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/cam">
                 <Cctv className="size-4" /> CAM
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/rcg">
+                <RadioTower className="size-4" /> RCG
               </Link>
             </Button>
           </nav>

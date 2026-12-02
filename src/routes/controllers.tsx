@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
+  RadioTower,
   Cctv,
   Atom,
   Cpu,
@@ -231,6 +232,11 @@ function ControllersPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/cam">
                 <Cctv className="size-4" /> CAM
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/rcg">
+                <RadioTower className="size-4" /> RCG
               </Link>
             </Button>
           </nav>

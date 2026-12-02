@@ -25,6 +25,7 @@ export type SectionUser = {
   /** Бүх бүртгэлийг засах (устгахгүй, хэрэглэгч удирдахгүй) */
   isEditor: boolean;
   isCamEditor: boolean;
+  isRcgEditor: boolean;
   sections: string[];
 };
 
@@ -46,6 +47,7 @@ export const listSectionUsers = createServerFn({ method: "GET" })
         isRslEditor: false,
         isEditor: false,
         isCamEditor: false,
+        isRcgEditor: false,
         sections: [],
       };
       if (r.role === "admin") u.isAdmin = true;
@@ -53,6 +55,7 @@ export const listSectionUsers = createServerFn({ method: "GET" })
       else if (r.role === "rsl_editor") u.isRslEditor = true;
       else if (r.role === "editor") u.isEditor = true;
       else if (r.role === "cam_editor") u.isCamEditor = true;
+      else if (r.role === "rcg_editor") u.isRcgEditor = true;
       else if (r.section && !u.sections.includes(r.section)) u.sections.push(r.section);
       byUser.set(r.user_id, u);
     }
@@ -83,6 +86,11 @@ export const createSectionUser = createServerFn({ method: "POST" })
           password: z.string().min(8),
         }),
         z.object({
+          kind: z.literal("rcg"),
+          email: z.string().email(),
+          password: z.string().min(8),
+        }),
+        z.object({
           kind: z.literal("cam"),
           email: z.string().email(),
           password: z.string().min(8),
@@ -106,26 +114,33 @@ export const createSectionUser = createServerFn({ method: "POST" })
     if (error || !created.user) throw new Error(error?.message ?? "Хэрэглэгч үүсгэж чадсангүй.");
     const userId = created.user.id;
     const { error: roleErr } = await supabaseAdmin.from("user_roles").insert(
-      data.kind === "cam"
-        ? [{ user_id: userId, role: "cam_editor" as const, section: null as string | null }]
-        : data.kind === "editor"
-          ? [{ user_id: userId, role: "editor" as const, section: null as string | null }]
-          : data.kind === "controller"
-            ? [
-                {
-                  user_id: userId,
-                  role: "controller_editor" as const,
-                  section: null as string | null,
-                },
-              ]
-            : data.kind === "rsl"
-              ? [{ user_id: userId, role: "rsl_editor" as const, section: null as string | null }]
-              : data.sections.map((section) => ({
-                  user_id: userId,
-                  role: "section_user" as
-                    "section_user" | "controller_editor" | "rsl_editor" | "editor" | "cam_editor",
-                  section: section as string | null,
-                })),
+      data.kind === "rcg"
+        ? [{ user_id: userId, role: "rcg_editor" as const, section: null as string | null }]
+        : data.kind === "cam"
+          ? [{ user_id: userId, role: "cam_editor" as const, section: null as string | null }]
+          : data.kind === "editor"
+            ? [{ user_id: userId, role: "editor" as const, section: null as string | null }]
+            : data.kind === "controller"
+              ? [
+                  {
+                    user_id: userId,
+                    role: "controller_editor" as const,
+                    section: null as string | null,
+                  },
+                ]
+              : data.kind === "rsl"
+                ? [{ user_id: userId, role: "rsl_editor" as const, section: null as string | null }]
+                : data.sections.map((section) => ({
+                    user_id: userId,
+                    role: "section_user" as
+                      | "section_user"
+                      | "controller_editor"
+                      | "rsl_editor"
+                      | "editor"
+                      | "cam_editor"
+                      | "rcg_editor",
+                    section: section as string | null,
+                  })),
     );
     if (roleErr) {
       // Эрх оноож чадаагүй бол эрхгүй бүртгэл үлдээхгүй

@@ -14,6 +14,119 @@ export type Database = {
   }
   public: {
     Tables: {
+      rcg_config: {
+        Row: {
+          color_code: string | null
+          dmo: string | null
+          equipment_id: string
+          frequency: string | null
+          issi: string | null
+          radio_id: string | null
+          talkgroup_id: string | null
+          talkgroups: string | null
+          tei: string | null
+          tone: string | null
+          updated_at: string
+        }
+        Insert: {
+          color_code?: string | null
+          dmo?: string | null
+          equipment_id: string
+          frequency?: string | null
+          issi?: string | null
+          radio_id?: string | null
+          talkgroup_id?: string | null
+          talkgroups?: string | null
+          tei?: string | null
+          tone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          color_code?: string | null
+          dmo?: string | null
+          equipment_id?: string
+          frequency?: string | null
+          issi?: string | null
+          radio_id?: string | null
+          talkgroup_id?: string | null
+          talkgroups?: string | null
+          tei?: string | null
+          tone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rcg_config_equipment_id_fkey"
+            columns: ["equipment_id"]
+            isOneToOne: true
+            referencedRelation: "rcg_equipment"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rcg_equipment: {
+        Row: {
+          created_at: string
+          holder: string | null
+          id: string
+          kind: string
+          location: string | null
+          maintenance_history: string | null
+          manufacturer: string | null
+          mode: string | null
+          model: string | null
+          notes: string | null
+          owner_code: string
+          serial: string | null
+          status: string
+          sub_unit: string | null
+          system: string | null
+          tag: string
+          updated_at: string
+          year: number | null
+        }
+        Insert: {
+          created_at?: string
+          holder?: string | null
+          id?: string
+          kind: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          mode?: string | null
+          model?: string | null
+          notes?: string | null
+          owner_code: string
+          serial?: string | null
+          status?: string
+          sub_unit?: string | null
+          system?: string | null
+          tag: string
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          holder?: string | null
+          id?: string
+          kind?: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          mode?: string | null
+          model?: string | null
+          notes?: string | null
+          owner_code?: string
+          serial?: string | null
+          status?: string
+          sub_unit?: string | null
+          system?: string | null
+          tag?: string
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
       cam_equipment: {
         Row: {
           cameras: number | null
@@ -492,7 +605,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "section_user" | "controller_editor" | "rsl_editor" | "editor" | "cam_editor"
+      app_role: "admin" | "section_user" | "controller_editor" | "rsl_editor" | "editor" | "cam_editor" | "rcg_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -620,7 +733,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "section_user", "controller_editor", "rsl_editor", "editor", "cam_editor"],
+      app_role: ["admin", "section_user", "controller_editor", "rsl_editor", "editor", "cam_editor", "rcg_editor"],
     },
   },
 } as const

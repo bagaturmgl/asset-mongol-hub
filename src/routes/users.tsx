@@ -108,7 +108,9 @@ function UsersPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [sections, setSections] = useState<string[]>([]);
-  const [kind, setKind] = useState<"section" | "controller" | "rsl" | "cam" | "editor">("section");
+  const [kind, setKind] = useState<"section" | "controller" | "rsl" | "cam" | "rcg" | "editor">(
+    "section",
+  );
   const [editing, setEditing] = useState<{ user_id: string; sections: string[] } | null>(null);
   // Устгахаар сонгосон хэрэглэгч — апп доторх баталгаажуулах цонх (хөтчийн confirm() зарим орчинд гарахгүй)
   const [deleting, setDeleting] = useState<SectionUser | null>(null);
@@ -216,6 +218,7 @@ function UsersPage() {
                 ["controller", "DCS/PLC инженер (ASU/БТАХ)"],
                 ["rsl", "RSL инженер (РШШЛХ)"],
                 ["cam", "CAM инженер (камер, бичигч)"],
+                ["rcg", "RCG инженер (радио холбоо)"],
                 ["editor", "Бүх бүртгэл засагч"],
               ] as const
             ).map(([k, label]) => (
@@ -239,13 +242,15 @@ function UsersPage() {
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            {kind === "cam"
-              ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-              : kind === "editor"
-                ? "Бүх бүртгэлийг (тоног төхөөрөмж, DCS/PLC, RSEL) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
-                : kind === "rsl"
-                  ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                  : "Зөвхөн DCS/PLC бүртгэл нэмж, засварлана. Тоног төхөөрөмжийн бүртгэлийг зөвхөн харна."}
+            {kind === "rcg"
+              ? "Зөвхөн RCG (радио холбоо) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+              : kind === "cam"
+                ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                : kind === "editor"
+                  ? "Бүх бүртгэлийг (тоног төхөөрөмж, DCS/PLC, RSEL) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
+                  : kind === "rsl"
+                    ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                    : "Зөвхөн DCS/PLC бүртгэл нэмж, засварлана. Тоног төхөөрөмжийн бүртгэлийг зөвхөн харна."}
           </p>
         )}
         <Button type="submit" disabled={(kind === "section" && !sections.length) || add.isPending}>
@@ -262,6 +267,8 @@ function UsersPage() {
                 <span className="min-w-0 flex-1 truncate">{u.email}</span>
                 {u.isAdmin ? (
                   <span className="text-muted-foreground">Админ</span>
+                ) : u.isRcgEditor ? (
+                  <span className="text-muted-foreground">RCG инженер</span>
                 ) : u.isCamEditor ? (
                   <span className="text-muted-foreground">CAM инженер</span>
                 ) : u.isEditor ? (
@@ -275,16 +282,20 @@ function UsersPage() {
                 )}
                 {!u.isAdmin && !isEditing && (
                   <span className="flex shrink-0">
-                    {!u.isControllerEditor && !u.isRslEditor && !u.isEditor && !u.isCamEditor && (
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        aria-label={`${u.email}-ийн хэсгүүдийг засах`}
-                        onClick={() => setEditing({ user_id: u.user_id, sections: u.sections })}
-                      >
-                        <Pencil className="size-4" />
-                      </Button>
-                    )}
+                    {!u.isControllerEditor &&
+                      !u.isRslEditor &&
+                      !u.isEditor &&
+                      !u.isCamEditor &&
+                      !u.isRcgEditor && (
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          aria-label={`${u.email}-ийн хэсгүүдийг засах`}
+                          onClick={() => setEditing({ user_id: u.user_id, sections: u.sections })}
+                        >
+                          <Pencil className="size-4" />
+                        </Button>
+                      )}
                     <Button
                       size="icon"
                       variant="ghost"

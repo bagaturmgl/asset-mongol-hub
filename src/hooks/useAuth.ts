@@ -14,6 +14,8 @@ export type Access = {
   canEditRsl: boolean;
   /** CAM (камер, бичигч) бүртгэл нэмэх/засах эрх (админ, CAM инженер, бүх бүртгэл засагч). */
   canEditCam: boolean;
+  /** RCG (радио холбоо) бүртгэл нэмэх/засах эрх (админ, RCG инженер, бүх бүртгэл засагч). */
+  canEditRcg: boolean;
   /** Хэрэглэгчид оноосон бүх хэсгийн код (админд хоосон). */
   sections: string[];
   /**
@@ -31,6 +33,7 @@ const EMPTY: Omit<Access, "loading"> = {
   canEditControllers: false,
   canEditRsl: false,
   canEditCam: false,
+  canEditRcg: false,
   sections: [],
   section: null,
 };
@@ -74,6 +77,9 @@ export function useAuth(): Access & { canEdit: (section: string) => boolean } {
         ),
         canEditCam: rows.some(
           (r) => r.role === "admin" || r.role === "cam_editor" || r.role === "editor",
+        ),
+        canEditRcg: rows.some(
+          (r) => r.role === "admin" || r.role === "rcg_editor" || r.role === "editor",
         ),
         sections,
         section: sections.length ? sections.join(", ") : null,
