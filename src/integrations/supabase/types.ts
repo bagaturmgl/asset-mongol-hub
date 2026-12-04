@@ -14,119 +14,6 @@ export type Database = {
   }
   public: {
     Tables: {
-      rcg_config: {
-        Row: {
-          color_code: string | null
-          dmo: string | null
-          equipment_id: string
-          frequency: string | null
-          issi: string | null
-          radio_id: string | null
-          talkgroup_id: string | null
-          talkgroups: string | null
-          tei: string | null
-          tone: string | null
-          updated_at: string
-        }
-        Insert: {
-          color_code?: string | null
-          dmo?: string | null
-          equipment_id: string
-          frequency?: string | null
-          issi?: string | null
-          radio_id?: string | null
-          talkgroup_id?: string | null
-          talkgroups?: string | null
-          tei?: string | null
-          tone?: string | null
-          updated_at?: string
-        }
-        Update: {
-          color_code?: string | null
-          dmo?: string | null
-          equipment_id?: string
-          frequency?: string | null
-          issi?: string | null
-          radio_id?: string | null
-          talkgroup_id?: string | null
-          talkgroups?: string | null
-          tei?: string | null
-          tone?: string | null
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "rcg_config_equipment_id_fkey"
-            columns: ["equipment_id"]
-            isOneToOne: true
-            referencedRelation: "rcg_equipment"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      rcg_equipment: {
-        Row: {
-          created_at: string
-          holder: string | null
-          id: string
-          kind: string
-          location: string | null
-          maintenance_history: string | null
-          manufacturer: string | null
-          mode: string | null
-          model: string | null
-          notes: string | null
-          owner_code: string
-          serial: string | null
-          status: string
-          sub_unit: string | null
-          system: string | null
-          tag: string
-          updated_at: string
-          year: number | null
-        }
-        Insert: {
-          created_at?: string
-          holder?: string | null
-          id?: string
-          kind: string
-          location?: string | null
-          maintenance_history?: string | null
-          manufacturer?: string | null
-          mode?: string | null
-          model?: string | null
-          notes?: string | null
-          owner_code: string
-          serial?: string | null
-          status?: string
-          sub_unit?: string | null
-          system?: string | null
-          tag: string
-          updated_at?: string
-          year?: number | null
-        }
-        Update: {
-          created_at?: string
-          holder?: string | null
-          id?: string
-          kind?: string
-          location?: string | null
-          maintenance_history?: string | null
-          manufacturer?: string | null
-          mode?: string | null
-          model?: string | null
-          notes?: string | null
-          owner_code?: string
-          serial?: string | null
-          status?: string
-          sub_unit?: string | null
-          system?: string | null
-          tag?: string
-          updated_at?: string
-          year?: number | null
-        }
-        Relationships: []
-      }
       cam_equipment: {
         Row: {
           cameras: number | null
@@ -149,6 +36,7 @@ export type Database = {
           updated_at: string
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           cameras?: number | null
           channels?: number | null
@@ -236,6 +124,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ch_ai?: number | null
           ch_ao?: number | null
@@ -350,6 +239,7 @@ export type Database = {
           updated_at: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           asset_serial?: string | null
           category: string
@@ -406,6 +296,121 @@ export type Database = {
         }
         Relationships: []
       }
+      rcg_config: {
+        Row: {
+          color_code: string | null
+          dmo: string | null
+          equipment_id: string
+          frequency: string | null
+          issi: string | null
+          radio_id: string | null
+          talkgroup_id: string | null
+          talkgroups: string | null
+          tei: string | null
+          tone: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          color_code?: string | null
+          dmo?: string | null
+          equipment_id: string
+          frequency?: string | null
+          issi?: string | null
+          radio_id?: string | null
+          talkgroup_id?: string | null
+          talkgroups?: string | null
+          tei?: string | null
+          tone?: string | null
+          updated_at?: string
+        }
+        Update: {
+          color_code?: string | null
+          dmo?: string | null
+          equipment_id?: string
+          frequency?: string | null
+          issi?: string | null
+          radio_id?: string | null
+          talkgroup_id?: string | null
+          talkgroups?: string | null
+          tei?: string | null
+          tone?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rcg_config_equipment_id_fkey"
+            columns: ["equipment_id"]
+            isOneToOne: true
+            referencedRelation: "rcg_equipment"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rcg_equipment: {
+        Row: {
+          created_at: string
+          holder: string | null
+          id: string
+          kind: string
+          location: string | null
+          maintenance_history: string | null
+          manufacturer: string | null
+          mode: string | null
+          model: string | null
+          notes: string | null
+          owner_code: string
+          serial: string | null
+          status: string
+          sub_unit: string | null
+          system: string | null
+          tag: string
+          updated_at: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          holder?: string | null
+          id?: string
+          kind: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          mode?: string | null
+          model?: string | null
+          notes?: string | null
+          owner_code: string
+          serial?: string | null
+          status?: string
+          sub_unit?: string | null
+          system?: string | null
+          tag: string
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          holder?: string | null
+          id?: string
+          kind?: string
+          location?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          mode?: string | null
+          model?: string | null
+          notes?: string | null
+          owner_code?: string
+          serial?: string | null
+          status?: string
+          sub_unit?: string | null
+          system?: string | null
+          tag?: string
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
       rsl_equipment: {
         Row: {
           activity_date: string | null
@@ -437,6 +442,7 @@ export type Database = {
           utilization: number | null
           year: number | null
         }
+        ComputedFields: never
         Insert: {
           activity_date?: string | null
           activity_mbq?: number | null
@@ -521,6 +527,7 @@ export type Database = {
           sub_section: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           analyzer_code?: string | null
           ap_group?: string | null
@@ -557,6 +564,7 @@ export type Database = {
           section: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -578,14 +586,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_edit_cam: { Args: { _user_id: string }; Returns: boolean }
       can_edit_controllers: { Args: { _user_id: string }; Returns: boolean }
+      can_edit_rcg: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rsl: { Args: { _user_id: string }; Returns: boolean }
       can_edit_section: {
         Args: { _section: string; _user_id: string }
         Returns: boolean
       }
       dashboard_equipment_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           category: string
           function_code: string
@@ -605,7 +615,14 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "section_user" | "controller_editor" | "rsl_editor" | "editor" | "cam_editor" | "rcg_editor"
+      app_role:
+        | "admin"
+        | "section_user"
+        | "controller_editor"
+        | "rsl_editor"
+        | "editor"
+        | "cam_editor"
+        | "rcg_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -733,7 +750,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "section_user", "controller_editor", "rsl_editor", "editor", "cam_editor", "rcg_editor"],
+      app_role: [
+        "admin",
+        "section_user",
+        "controller_editor",
+        "rsl_editor",
+        "editor",
+        "cam_editor",
+        "rcg_editor",
+      ],
     },
   },
 } as const
