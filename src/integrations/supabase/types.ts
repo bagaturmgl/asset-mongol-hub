@@ -296,6 +296,131 @@ export type Database = {
         }
         Relationships: []
       }
+      gtr_equipment: {
+        Row: {
+          created_at: string
+          device: string
+          id: string
+          machine_code: string | null
+          maintenance_history: string | null
+          manufacturer: string | null
+          model: string | null
+          notes: string | null
+          serial: string | null
+          status: string
+          tag: string
+          updated_at: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device: string
+          id?: string
+          machine_code?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          notes?: string | null
+          serial?: string | null
+          status?: string
+          tag: string
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          created_at?: string
+          device?: string
+          id?: string
+          machine_code?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          notes?: string | null
+          serial?: string | null
+          status?: string
+          tag?: string
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gtr_equipment_machine_code_fkey"
+            columns: ["machine_code"]
+            isOneToOne: false
+            referencedRelation: "gtr_machines"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      gtr_machines: {
+        Row: {
+          capacity: string | null
+          code: string
+          created_at: string
+          kind: string
+          model: string | null
+          name: string
+          notes: string | null
+          owner_code: string
+          pitram: boolean
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: string | null
+          code: string
+          created_at?: string
+          kind: string
+          model?: string | null
+          name: string
+          notes?: string | null
+          owner_code?: string
+          pitram?: boolean
+          updated_at?: string
+        }
+        Update: {
+          capacity?: string | null
+          code?: string
+          created_at?: string
+          kind?: string
+          model?: string | null
+          name?: string
+          notes?: string | null
+          owner_code?: string
+          pitram?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      gtr_wialon: {
+        Row: {
+          connected: number
+          fuel_planned: number | null
+          notes: string | null
+          owner_code: string
+          planned: number | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          connected?: number
+          fuel_planned?: number | null
+          notes?: string | null
+          owner_code: string
+          planned?: number | null
+          updated_at?: string
+        }
+        Update: {
+          connected?: number
+          fuel_planned?: number | null
+          notes?: string | null
+          owner_code?: string
+          planned?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rcg_config: {
         Row: {
           color_code: string | null
@@ -588,6 +713,7 @@ export type Database = {
     Functions: {
       can_edit_cam: { Args: { _user_id: string }; Returns: boolean }
       can_edit_controllers: { Args: { _user_id: string }; Returns: boolean }
+      can_edit_gtr: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rcg: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rsl: { Args: { _user_id: string }; Returns: boolean }
       can_edit_section: {
@@ -623,6 +749,7 @@ export type Database = {
         | "editor"
         | "cam_editor"
         | "rcg_editor"
+        | "gtr_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -758,6 +885,7 @@ export const Constants = {
         "editor",
         "cam_editor",
         "rcg_editor",
+        "gtr_editor",
       ],
     },
   },
