@@ -296,6 +296,150 @@ export type Database = {
         }
         Relationships: []
       }
+      fas_models: {
+        Row: {
+          category: string
+          code: string
+          created_at: string
+          device_type: string
+          model: string
+          notes: string | null
+          old_share_pct: number | null
+          per_unit: boolean
+          quantity: number
+          sort: number
+          spec: string | null
+          updated_at: string
+          vendor: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          code: string
+          created_at?: string
+          device_type: string
+          model: string
+          notes?: string | null
+          old_share_pct?: number | null
+          per_unit?: boolean
+          quantity?: number
+          sort?: number
+          spec?: string | null
+          updated_at?: string
+          vendor?: string | null
+        }
+        Update: {
+          category?: string
+          code?: string
+          created_at?: string
+          device_type?: string
+          model?: string
+          notes?: string | null
+          old_share_pct?: number | null
+          per_unit?: boolean
+          quantity?: number
+          sort?: number
+          spec?: string | null
+          updated_at?: string
+          vendor?: string | null
+        }
+        Relationships: []
+      }
+      fas_object_items: {
+        Row: {
+          model_code: string
+          object_code: string
+          quantity: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          model_code: string
+          object_code: string
+          quantity: number
+          updated_at?: string
+        }
+        Update: {
+          model_code?: string
+          object_code?: string
+          quantity?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fas_object_items_model_code_fkey"
+            columns: ["model_code"]
+            isOneToOne: false
+            referencedRelation: "fas_models"
+            referencedColumns: ["code"]
+          },
+          {
+            foreignKeyName: "fas_object_items_object_code_fkey"
+            columns: ["object_code"]
+            isOneToOne: false
+            referencedRelation: "fas_objects"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      fas_objects: {
+        Row: {
+          code: string
+          connection: string | null
+          created_at: string
+          egida_no: string | null
+          extinguishing: boolean
+          installed_year: number | null
+          location: string | null
+          name: string
+          notes: string | null
+          owner_code: string
+          status: string
+          tag: string
+          updated_at: string
+          upgraded_year: number | null
+          voice: boolean
+          zones: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          connection?: string | null
+          created_at?: string
+          egida_no?: string | null
+          extinguishing?: boolean
+          installed_year?: number | null
+          location?: string | null
+          name: string
+          notes?: string | null
+          owner_code: string
+          status?: string
+          tag: string
+          updated_at?: string
+          upgraded_year?: number | null
+          voice?: boolean
+          zones?: number | null
+        }
+        Update: {
+          code?: string
+          connection?: string | null
+          created_at?: string
+          egida_no?: string | null
+          extinguishing?: boolean
+          installed_year?: number | null
+          location?: string | null
+          name?: string
+          notes?: string | null
+          owner_code?: string
+          status?: string
+          tag?: string
+          updated_at?: string
+          upgraded_year?: number | null
+          voice?: boolean
+          zones?: number | null
+        }
+        Relationships: []
+      }
       gtr_equipment: {
         Row: {
           created_at: string
@@ -713,6 +857,7 @@ export type Database = {
     Functions: {
       can_edit_cam: { Args: { _user_id: string }; Returns: boolean }
       can_edit_controllers: { Args: { _user_id: string }; Returns: boolean }
+      can_edit_fas: { Args: { _user_id: string }; Returns: boolean }
       can_edit_gtr: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rcg: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rsl: { Args: { _user_id: string }; Returns: boolean }
@@ -750,6 +895,7 @@ export type Database = {
         | "cam_editor"
         | "rcg_editor"
         | "gtr_editor"
+        | "fas_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -886,6 +1032,7 @@ export const Constants = {
         "cam_editor",
         "rcg_editor",
         "gtr_editor",
+        "fas_editor",
       ],
     },
   },
