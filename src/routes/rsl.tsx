@@ -68,13 +68,13 @@ import {
 export const Route = createFileRoute("/rsl")({
   head: () => ({
     meta: [
-      { title: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТА ҮТ" },
+      { title: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХХХА" },
       {
         name: "description",
         content:
           "Рентген шуурхай шинжилгээний лаборатори: шингэн дээжний анализатор, Cd-109 үүсгүүр, лаборатори, ДАДАС трасс.",
       },
-      { property: "og:title", content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТА ҮТ" },
+      { property: "og:title", content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХХХА" },
       {
         property: "og:description",
         content: "Рентген шуурхай шинжилгээний лабораторийн тоног төхөөрөмжийн бүртгэл.",
@@ -218,7 +218,7 @@ function RslPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХХХА-н ТТ-н бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>

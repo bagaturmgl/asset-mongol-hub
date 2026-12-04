@@ -81,13 +81,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл | Tag генератор ба нэгдсэн сан" },
+      { title: "ХХХА-н ТТ-н бүртгэл | Tag генератор ба нэгдсэн сан" },
       {
         name: "description",
         content:
           "Тоног төхөөрөмжийн Tag name автоматаар үүсгэж бүртгэх, хайх, шүүх, QR код болон CSV экспорттой нэгдсэн бүртгэлийн систем.",
       },
-      { property: "og:title", content: "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "ХХХА-н ТТ-н бүртгэл" },
       {
         property: "og:description",
         content:
@@ -312,7 +312,7 @@ function Index() {
               </span>
               <div className="min-w-0">
                 <h1 className="text-lg font-semibold tracking-tight">
-                  ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл
+                  ХХХА-н ТТ-н бүртгэл
                 </h1>
                 <p className="text-xs text-muted-foreground">
                   Tag name генератор ба нэгдсэн бүртгэлийн сан

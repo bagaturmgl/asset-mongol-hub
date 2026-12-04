@@ -30,9 +30,9 @@ import {
 export const Route = createFileRoute("/users")({
   head: () => ({
     meta: [
-      { title: "Хэрэглэгчид | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { title: "Хэрэглэгчид | ХХХА-н ТТ-н бүртгэл" },
       { name: "description", content: "Хэсгийн хэрэглэгчдийг админ удирдах хуудас." },
-      { property: "og:title", content: "Хэрэглэгчид | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "Хэрэглэгчид | ХХХА-н ТТ-н бүртгэл" },
       { property: "og:description", content: "Хэсгийн хэрэглэгчдийг админ удирдах хуудас." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

@@ -91,12 +91,12 @@ import { mainEquipmentOptions } from "@/lib/main-equipments";
 export const Route = createFileRoute("/controllers")({
   head: () => ({
     meta: [
-      { title: "DCS/PLC | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { title: "DCS/PLC | ХХХА-н ТТ-н бүртгэл" },
       {
         name: "description",
         content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
       },
-      { property: "og:title", content: "DCS/PLC | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "DCS/PLC | ХХХА-н ТТ-н бүртгэл" },
       {
         property: "og:description",
         content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
@@ -201,7 +201,7 @@ function ControllersPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХХХА-н ТТ-н бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
