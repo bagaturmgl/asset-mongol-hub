@@ -193,7 +193,7 @@ function RcgPage() {
           >
             <Button size="sm" variant="ghost" asChild>
               <Link to="/">
-                <List className="size-4" /> Бүртгэлийн жагсаалт
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
               </Link>
             </Button>
             <Button size="sm" variant="ghost" asChild>

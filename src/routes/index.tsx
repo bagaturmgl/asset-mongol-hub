@@ -312,9 +312,7 @@ function Index() {
               </span>
               <div className="min-w-0">
                 <h1 className="text-lg font-semibold tracking-tight">
-                  {view === "inventory"
-                    ? "ХХХА-н ТТ-н бүртгэлийн жагсаалт"
-                    : "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл"}
+                  ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл
                 </h1>
                 <p className="text-xs text-muted-foreground">
                   Tag name генератор ба нэгдсэн бүртгэлийн сан
@@ -346,7 +344,7 @@ function Index() {
                 variant={view === "inventory" ? "default" : "ghost"}
                 onClick={() => setView("inventory")}
               >
-                <List className="size-4" /> Бүртгэлийн жагсаалт
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
               </Button>
               {/* preload="render": офлайн үед ч нээгдэхээр хуудасны кодыг урьдчилан татаж кэшлүүлнэ */}
               <Button type="button" size="sm" variant="ghost" asChild>
