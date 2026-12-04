@@ -5,6 +5,7 @@ import { CD109_RENEW_MBQ, cdActivityNow, wear as rslWear, type RslItem } from "@
 import { isRecorder, spareChannels, type CamItem } from "@/lib/cam";
 import { isDigital, isFixed, type RcgItem } from "@/lib/rcg";
 import type { GtrItem, GtrMachine, GtrWialon } from "@/lib/gtr";
+import { oldAtLeast, type FasModel, type FasObject, type FasObjectItem } from "@/lib/fas";
 
 /**
  * Хянах самбарын "Эрхлэгчдийн бүртгэл" картууд. Тооцоо нь бүртгэл бүрийн
@@ -157,6 +158,33 @@ export function summarizeGtr({
         label: "Wialon-д холбогдсон техник",
         value: n(wialon.reduce((s, r) => s + r.connected, 0)),
       },
+    ],
+  };
+}
+
+export function summarizeFas({
+  models,
+  objects,
+  items,
+}: {
+  models: FasModel[];
+  objects: FasObject[];
+  items: FasObjectItem[];
+}): RegistrySummary {
+  const total = models.reduce((s, m) => s + m.quantity, 0);
+  const det = models.filter((m) => m.category === "DET").reduce((s, m) => s + m.quantity, 0);
+  const old = models.reduce((s, m) => s + oldAtLeast(m), 0);
+  const allocated = items.reduce((s, i) => s + i.quantity, 0);
+  return {
+    total,
+    totalLabel: "галын дохиоллын төхөөрөмж",
+    lines: [
+      {
+        label: "Объект (багц)",
+        value: `${n(objects.length)} · ${total ? Math.round((allocated / total) * 100) : 0}%`,
+      },
+      { label: "Мэдрэгч, дохиологч", value: n(det) },
+      { label: "15-аас дээш жилтэй мэдрэгч", value: old ? `≥ ${n(old)}` : "—", tone: warnIf(old) },
     ],
   };
 }
