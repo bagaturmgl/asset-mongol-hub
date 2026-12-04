@@ -34,6 +34,12 @@ export const OWNER_UNITS = [
   { code: "SEL", name: "“Сэлэнгэ” амралт, аялал жуулчлал" },
   { code: "K12", name: "12-р цэцэрлэг" },
   { code: "S19", name: "19-р сургууль" },
+  { code: "NXX", name: "Ногоон хөгжлийн төслийн нэгж" },
+  { code: "AAY", name: "Аж ахуй, үйлчилгээний төв" },
+  { code: "RSC", name: "Барилга засварын цех" },
+  { code: "RMC", name: "Засвар, угсралтын цех" },
+  { code: "UBT", name: "Улаанбаатар дахь төлөөлөгчийн газар" },
+  { code: "EIT", name: "Эрдэнэт цогцолбор их сургууль" },
 ] as const;
 
 export const ownerName = (code: string | null | undefined) =>

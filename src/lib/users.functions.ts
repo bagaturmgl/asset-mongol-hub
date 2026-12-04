@@ -1,7 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import type { Database } from "@/integrations/supabase/types";
 import { SECTIONS } from "@/lib/equipment";
+
+type AppRole = Database["public"]["Enums"]["app_role"];
+/** Хэсэггүй эрхүүд: үүсгэх хэрэглэгчийн төрөл → app_role */
+const SINGLE_ROLE = {
+  controller: "controller_editor",
+  rsl: "rsl_editor",
+  cam: "cam_editor",
+  rcg: "rcg_editor",
+  gtr: "gtr_editor",
+  editor: "editor",
+} as const satisfies Record<string, AppRole>;
 
 const SECTION_CODES = SECTIONS.map((s) => s.code as string);
 /** 1+ хэсэг, зөвхөн мэдэгдэж буй кодууд, давхардалгүй. */
@@ -26,6 +38,7 @@ export type SectionUser = {
   isEditor: boolean;
   isCamEditor: boolean;
   isRcgEditor: boolean;
+  isGtrEditor: boolean;
   sections: string[];
 };
 
@@ -48,6 +61,7 @@ export const listSectionUsers = createServerFn({ method: "GET" })
         isEditor: false,
         isCamEditor: false,
         isRcgEditor: false,
+        isGtrEditor: false,
         sections: [],
       };
       if (r.role === "admin") u.isAdmin = true;
@@ -56,6 +70,7 @@ export const listSectionUsers = createServerFn({ method: "GET" })
       else if (r.role === "editor") u.isEditor = true;
       else if (r.role === "cam_editor") u.isCamEditor = true;
       else if (r.role === "rcg_editor") u.isRcgEditor = true;
+      else if (r.role === "gtr_editor") u.isGtrEditor = true;
       else if (r.section && !u.sections.includes(r.section)) u.sections.push(r.section);
       byUser.set(r.user_id, u);
     }
@@ -82,6 +97,11 @@ export const createSectionUser = createServerFn({ method: "POST" })
         }),
         z.object({
           kind: z.literal("editor"),
+          email: z.string().email(),
+          password: z.string().min(8),
+        }),
+        z.object({
+          kind: z.literal("gtr"),
           email: z.string().email(),
           password: z.string().min(8),
         }),
@@ -113,35 +133,11 @@ export const createSectionUser = createServerFn({ method: "POST" })
     });
     if (error || !created.user) throw new Error(error?.message ?? "Хэрэглэгч үүсгэж чадсангүй.");
     const userId = created.user.id;
-    const { error: roleErr } = await supabaseAdmin.from("user_roles").insert(
-      data.kind === "rcg"
-        ? [{ user_id: userId, role: "rcg_editor" as const, section: null as string | null }]
-        : data.kind === "cam"
-          ? [{ user_id: userId, role: "cam_editor" as const, section: null as string | null }]
-          : data.kind === "editor"
-            ? [{ user_id: userId, role: "editor" as const, section: null as string | null }]
-            : data.kind === "controller"
-              ? [
-                  {
-                    user_id: userId,
-                    role: "controller_editor" as const,
-                    section: null as string | null,
-                  },
-                ]
-              : data.kind === "rsl"
-                ? [{ user_id: userId, role: "rsl_editor" as const, section: null as string | null }]
-                : data.sections.map((section) => ({
-                    user_id: userId,
-                    role: "section_user" as
-                      | "section_user"
-                      | "controller_editor"
-                      | "rsl_editor"
-                      | "editor"
-                      | "cam_editor"
-                      | "rcg_editor",
-                    section: section as string | null,
-                  })),
-    );
+    const rows: { user_id: string; role: AppRole; section: string | null }[] =
+      data.kind === "section"
+        ? data.sections.map((section) => ({ user_id: userId, role: "section_user", section }))
+        : [{ user_id: userId, role: SINGLE_ROLE[data.kind], section: null }];
+    const { error: roleErr } = await supabaseAdmin.from("user_roles").insert(rows);
     if (roleErr) {
       // Эрх оноож чадаагүй бол эрхгүй бүртгэл үлдээхгүй
       await supabaseAdmin.auth.admin.deleteUser(userId);

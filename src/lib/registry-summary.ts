@@ -4,6 +4,7 @@ import type { Equipment } from "@/lib/equipment";
 import { CD109_RENEW_MBQ, cdActivityNow, wear as rslWear, type RslItem } from "@/lib/rsl";
 import { isRecorder, spareChannels, type CamItem } from "@/lib/cam";
 import { isDigital, isFixed, type RcgItem } from "@/lib/rcg";
+import type { GtrItem, GtrMachine, GtrWialon } from "@/lib/gtr";
 
 /**
  * Хянах самбарын "Эрхлэгчдийн бүртгэл" картууд. Тооцоо нь бүртгэл бүрийн
@@ -129,6 +130,32 @@ export function summarizeRcg(items: RcgItem[]): RegistrySummary {
       {
         label: "Суурин · дамжуулагч",
         value: `${n(fixed.filter((i) => i.kind === "BS").length)} · ${n(fixed.filter((i) => i.kind === "RP").length)}`,
+      },
+    ],
+  };
+}
+
+export function summarizeGtr({
+  items,
+  machines,
+  wialon,
+}: {
+  items: GtrItem[];
+  machines: GtrMachine[];
+  wialon: GtrWialon[];
+}): RegistrySummary {
+  const installed = items.filter((i) => i.machine_code);
+  const equipped = new Set(installed.map((i) => i.machine_code));
+  const bare = machines.filter((m) => !equipped.has(m.code)).length;
+  return {
+    total: installed.length,
+    totalLabel: "Питрамын суурилагдсан тоноглол",
+    lines: [
+      { label: "Техник", value: n(machines.length) },
+      { label: "Тоноглолгүй техник", value: n(bare), tone: warnIf(bare) },
+      {
+        label: "Wialon-д холбогдсон техник",
+        value: n(wialon.reduce((s, r) => s + r.connected, 0)),
       },
     ],
   };
