@@ -3,7 +3,7 @@
  *
  * Стратеги:
  *  - Хуудас (navigate): network-first. Онлайн үед үргэлж шинэ HTML авч кэшид хадгална,
- *    офлайн үед сүүлд хадгалсан хуудсыг (эсвэл "/"-г) буцаана.
+ *    офлайн үед сүүлд хадгалсан хуудсыг (эсвэл "/" — хянах самбарыг) буцаана.
  *  - /assets/* (hash-тай JS/CSS): cache-first. Нэр нь агуулгаараа өөрчлөгддөг тул аюулгүй.
  *  - Бусад өөрийн домэйны статик файл (icon, manifest, favicon): stale-while-revalidate.
  *  - Supabase болон бусад гадаад домэйн, POST, server function: огт оролцохгүй.
@@ -18,7 +18,7 @@ const STATIC_CACHE = `static-${SW_VERSION}`;
 const KNOWN_CACHES = [PAGE_CACHE, ASSET_CACHE, STATIC_CACHE];
 
 const MAX_ASSET_ENTRIES = 250;
-const PRECACHE_PAGES = ["/", "/dashboard"];
+const PRECACHE_PAGES = ["/", "/equipment"];
 const PRECACHE_STATIC = [
   "/manifest.webmanifest",
   "/favicon.ico",

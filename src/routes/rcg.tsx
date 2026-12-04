@@ -192,12 +192,12 @@ function RcgPage() {
             aria-label="Үндсэн цэс"
           >
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/dashboard">
+              <Link to="/">
                 <LayoutDashboard className="size-4" /> Хянах самбар
               </Link>
             </Button>
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/">
+              <Link to="/equipment">
                 <List className="size-4" /> ХХХА-н ТТ-н бүртгэл
               </Link>
             </Button>

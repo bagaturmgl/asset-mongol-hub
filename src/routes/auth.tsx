@@ -74,7 +74,7 @@ function AuthPage() {
         </Button>
         <div className="flex items-center justify-between gap-3 text-xs">
           <span className="text-muted-foreground">Эрх авах бол админд хандана уу.</span>
-          <Link to="/" className="shrink-0 text-muted-foreground underline">Жагсаалт руу</Link>
+          <Link to="/" className="shrink-0 text-muted-foreground underline">Хянах самбар руу</Link>
         </div>
       </form>
     </div>
