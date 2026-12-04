@@ -3,12 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { CamItem } from "@/lib/cam";
 import type { Controller } from "@/lib/controllers";
+import type { FasModel, FasObject, FasObjectItem } from "@/lib/fas";
 import type { GtrItem, GtrMachine, GtrWialon } from "@/lib/gtr";
 import type { RcgItem } from "@/lib/rcg";
 import type { RslItem } from "@/lib/rsl";
 
 /**
- * Эрхлэгчдийн бүртгэлүүд (DCS/PLC, RSEL, CAM, RCG, GTR) — хянах самбарын товч мэдээлэлд.
+ * Эрхлэгчдийн бүртгэлүүд (DCS/PLC, RSEL, CAM, RCG, GTR, FAS) — хянах самбарын товч мэдээлэлд.
  * Query key, select нь тухайн бүртгэлийн хуудастайгаа ижил тул кэшээ хуваалцана.
  * RLS: зөвхөн эрхтэй (user_roles-д бичлэгтэй) нэвтэрсэн хэрэглэгч уншина.
  */
@@ -37,7 +38,16 @@ export const useCamItems = (enabled: boolean) =>
 export const useRcgItems = (enabled: boolean) =>
   useRegistry<RcgItem>("rcg-items", "rcg_equipment", enabled);
 
-async function selectAll<T>(table: "gtr_equipment" | "gtr_machines" | "gtr_wialon", order: string) {
+async function selectAll<T>(
+  table:
+    | "gtr_equipment"
+    | "gtr_machines"
+    | "gtr_wialon"
+    | "fas_models"
+    | "fas_objects"
+    | "fas_object_items",
+  order: string,
+) {
   const { data, error } = await supabase.from(table).select("*").order(order);
   if (error) throw error;
   return (data ?? []) as unknown as T[];
@@ -60,17 +70,51 @@ export function useGtr(enabled: boolean) {
     enabled,
     queryFn: () => selectAll<GtrWialon>("gtr_wialon", "owner_code"),
   });
-  const all = [items, machines, wialon];
+  return combine({ items, machines, wialon });
+}
+
+type Q<T> = { data: T | undefined; isError: boolean; fetchStatus: "fetching" | "paused" | "idle" };
+/** Хэд хэдэн query-г нэг болгоно: бүгд ачаалсны дараа data бэлэн. */
+function combine<R extends Record<string, Q<unknown>>>(
+  qs: R,
+): {
+  data: { [K in keyof R]: NonNullable<R[K]["data"]> } | undefined;
+  isError: boolean;
+  fetchStatus: "fetching" | "paused" | "idle";
+} {
+  const all = Object.values(qs);
+  const ready = all.every((q) => q.data !== undefined);
   return {
-    data:
-      items.data && machines.data && wialon.data
-        ? { items: items.data, machines: machines.data, wialon: wialon.data }
-        : undefined,
+    data: ready
+      ? (Object.fromEntries(Object.entries(qs).map(([k, q]) => [k, q.data])) as {
+          [K in keyof R]: NonNullable<R[K]["data"]>;
+        })
+      : undefined,
     isError: all.some((q) => q.isError),
     fetchStatus: all.some((q) => q.fetchStatus === "paused")
-      ? ("paused" as const)
+      ? "paused"
       : all.some((q) => q.fetchStatus === "fetching")
-        ? ("fetching" as const)
-        : ("idle" as const),
+        ? "fetching"
+        : "idle",
   };
+}
+
+/** FAS: нэгдсэн бүртгэл (загвар), объект (багц), бүрэлдэхүүн. */
+export function useFas(enabled: boolean) {
+  const models = useQuery({
+    queryKey: ["fas-models"],
+    enabled,
+    queryFn: () => selectAll<FasModel>("fas_models", "sort"),
+  });
+  const objects = useQuery({
+    queryKey: ["fas-objects"],
+    enabled,
+    queryFn: () => selectAll<FasObject>("fas_objects", "code"),
+  });
+  const items = useQuery({
+    queryKey: ["fas-object-items"],
+    enabled,
+    queryFn: () => selectAll<FasObjectItem>("fas_object_items", "object_code"),
+  });
+  return combine({ models, objects, items });
 }

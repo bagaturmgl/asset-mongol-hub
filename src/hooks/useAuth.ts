@@ -18,6 +18,8 @@ export type Access = {
   canEditRcg: boolean;
   /** GTR (УТАТАХ — Питрамын тоноглол) бүртгэл нэмэх/засах эрх (админ, GTR инженер, бүх бүртгэл засагч). */
   canEditGtr: boolean;
+  /** FAS (галын дохиоллын автомат систем) бүртгэл нэмэх/засах эрх (админ, FAS инженер, бүх бүртгэл засагч). */
+  canEditFas: boolean;
   /** Хэрэглэгчид оноосон бүх хэсгийн код (админд хоосон). */
   sections: string[];
   /**
@@ -37,6 +39,7 @@ const EMPTY: Omit<Access, "loading"> = {
   canEditCam: false,
   canEditRcg: false,
   canEditGtr: false,
+  canEditFas: false,
   sections: [],
   section: null,
 };
@@ -86,6 +89,9 @@ export function useAuth(): Access & { canEdit: (section: string) => boolean } {
         ),
         canEditGtr: rows.some(
           (r) => r.role === "admin" || r.role === "gtr_editor" || r.role === "editor",
+        ),
+        canEditFas: rows.some(
+          (r) => r.role === "admin" || r.role === "fas_editor" || r.role === "editor",
         ),
         sections,
         section: sections.length ? sections.join(", ") : null,
