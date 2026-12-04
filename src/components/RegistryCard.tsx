@@ -21,7 +21,7 @@ export function RegistryCard({
   summary,
   className,
 }: {
-  to: "/equipment" | "/controllers" | "/rsl" | "/cam" | "/rcg" | "/gtr";
+  to: "/equipment" | "/controllers" | "/rsl" | "/cam" | "/rcg" | "/gtr" | "/fas";
   code: string;
   title: string;
   icon: LucideIcon;
