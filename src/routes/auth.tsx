@@ -10,9 +10,9 @@ import { supabase } from "@/integrations/supabase/client";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Нэвтрэх | ХХХА Тоног төхөөрөмж бүртгэл" },
+      { title: "Нэвтрэх | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       { name: "description", content: "Хэсгийн хэрэглэгч болон админ нэвтрэх хуудас." },
-      { property: "og:title", content: "Нэвтрэх | ХХХА Тоног төхөөрөмж бүртгэл" },
+      { property: "og:title", content: "Нэвтрэх | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       { property: "og:description", content: "Хэсгийн хэрэглэгч болон админ нэвтрэх хуудас." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

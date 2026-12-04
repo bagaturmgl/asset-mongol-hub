@@ -12,13 +12,13 @@ import { useOnlineStatus } from "@/lib/pwa";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Хянах самбар | ХХХА Тоног төхөөрөмж бүртгэл" },
+      { title: "Хянах самбар | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         name: "description",
         content:
           "Мэдрэгч ба хувиргагч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
       },
-      { property: "og:title", content: "Хянах самбар | ХХХА Тоног төхөөрөмж бүртгэл" },
+      { property: "og:title", content: "Хянах самбар | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         property: "og:description",
         content: "Тоног төхөөрөмжийн тоо, төрөл, насжилтын нэгдсэн статистик.",
@@ -47,7 +47,7 @@ function DashboardPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХХХА Тоног төхөөрөмж бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
