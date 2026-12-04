@@ -1,6 +1,6 @@
 # Equipment Hub Mongolia
 
-Create an equipment registration and inventory management web app (ХХХА-н ТТ-н бүртгэл) in Mongolian.
+Create an equipment registration and inventory management web app (ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл) in Mongolian.
 
 Features needed:
 1. Registration Form:

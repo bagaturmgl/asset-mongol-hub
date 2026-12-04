@@ -66,7 +66,7 @@ import {
 export const Route = createFileRoute("/rcg")({
   head: () => ({
     meta: [
-      { title: "RCG — Радио холбоо | ХХХА" },
+      { title: "RCG — Радио холбоо | ХМТА ҮТ" },
       { name: "description", content: "Радио холбооны тоног төхөөрөмжийн бүртгэл (RCG эрхлэгч)." },
     ],
   }),
@@ -181,7 +181,7 @@ function RcgPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХХХА-н ТТ-н бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
