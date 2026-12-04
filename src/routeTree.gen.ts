@@ -15,6 +15,7 @@ import { Route as CamRouteImport } from './routes/cam'
 import { Route as ControllersRouteImport } from './routes/controllers'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as EquipmentRouteImport } from './routes/equipment'
+import { Route as GtrRouteImport } from './routes/gtr'
 import { Route as RcgRouteImport } from './routes/rcg'
 import { Route as RslRouteImport } from './routes/rsl'
 import { Route as UsersRouteImport } from './routes/users'
@@ -49,6 +50,11 @@ const EquipmentRoute = EquipmentRouteImport.update({
   path: '/equipment',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GtrRoute = GtrRouteImport.update({
+  id: '/gtr',
+  path: '/gtr',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RcgRoute = RcgRouteImport.update({
   id: '/rcg',
   path: '/rcg',
@@ -72,6 +78,7 @@ export interface FileRoutesByFullPath {
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/equipment': typeof EquipmentRoute
+  '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
   '/users': typeof UsersRoute
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/equipment': typeof EquipmentRoute
+  '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
   '/users': typeof UsersRoute
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/controllers': typeof ControllersRoute
   '/dashboard': typeof DashboardRoute
   '/equipment': typeof EquipmentRoute
+  '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
   '/users': typeof UsersRoute
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/controllers'
     | '/dashboard'
     | '/equipment'
+    | '/gtr'
     | '/rcg'
     | '/rsl'
     | '/users'
@@ -119,6 +129,7 @@ export interface FileRouteTypes {
     | '/controllers'
     | '/dashboard'
     | '/equipment'
+    | '/gtr'
     | '/rcg'
     | '/rsl'
     | '/users'
@@ -130,6 +141,7 @@ export interface FileRouteTypes {
     | '/controllers'
     | '/dashboard'
     | '/equipment'
+    | '/gtr'
     | '/rcg'
     | '/rsl'
     | '/users'
@@ -142,6 +154,7 @@ export interface RootRouteChildren {
   ControllersRoute: typeof ControllersRoute
   DashboardRoute: typeof DashboardRoute
   EquipmentRoute: typeof EquipmentRoute
+  GtrRoute: typeof GtrRoute
   RcgRoute: typeof RcgRoute
   RslRoute: typeof RslRoute
   UsersRoute: typeof UsersRoute
@@ -191,6 +204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EquipmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gtr': {
+      id: '/gtr'
+      path: '/gtr'
+      fullPath: '/gtr'
+      preLoaderRoute: typeof GtrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rcg': {
       id: '/rcg'
       path: '/rcg'
@@ -222,6 +242,7 @@ const rootRouteChildren: RootRouteChildren = {
   ControllersRoute: ControllersRoute,
   DashboardRoute: DashboardRoute,
   EquipmentRoute: EquipmentRoute,
+  GtrRoute: GtrRoute,
   RcgRoute: RcgRoute,
   RslRoute: RslRoute,
   UsersRoute: UsersRoute,
