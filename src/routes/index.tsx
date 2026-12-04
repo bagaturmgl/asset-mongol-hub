@@ -81,13 +81,13 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл | Tag генератор ба нэгдсэн сан" },
+      { title: "ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл | Tag генератор ба нэгдсэн сан" },
       {
         name: "description",
         content:
           "Тоног төхөөрөмжийн Tag name автоматаар үүсгэж бүртгэх, хайх, шүүх, QR код болон CSV экспорттой нэгдсэн бүртгэлийн систем.",
       },
-      { property: "og:title", content: "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         property: "og:description",
         content:
@@ -312,7 +312,7 @@ function Index() {
               </span>
               <div className="min-w-0">
                 <h1 className="text-lg font-semibold tracking-tight">
-                  ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл
+                  ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
                 </h1>
                 <p className="text-xs text-muted-foreground">
                   Tag name генератор ба нэгдсэн бүртгэлийн сан
@@ -323,6 +323,20 @@ function Index() {
               className="flex items-center gap-1 rounded-lg border bg-muted/40 p-1"
               aria-label="Үндсэн цэс"
             >
+              {/* preload="render": офлайн үед ч нээгдэхээр хуудасны кодыг урьдчилан татаж кэшлүүлнэ */}
+              <Button type="button" size="sm" variant="ghost" asChild>
+                <Link to="/dashboard" preload="render">
+                  <LayoutDashboard className="size-4" /> Хянах самбар
+                </Link>
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={view === "inventory" ? "default" : "ghost"}
+                onClick={() => setView("inventory")}
+              >
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэл
+              </Button>
               {(auth.isAdmin || auth.section) && (
                 <Button
                   type="button"
@@ -338,20 +352,6 @@ function Index() {
                   <ClipboardPlus className="size-4" /> Бүртгэл хийх
                 </Button>
               )}
-              <Button
-                type="button"
-                size="sm"
-                variant={view === "inventory" ? "default" : "ghost"}
-                onClick={() => setView("inventory")}
-              >
-                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
-              </Button>
-              {/* preload="render": офлайн үед ч нээгдэхээр хуудасны кодыг урьдчилан татаж кэшлүүлнэ */}
-              <Button type="button" size="sm" variant="ghost" asChild>
-                <Link to="/dashboard" preload="render">
-                  <LayoutDashboard className="size-4" /> Хянах самбар
-                </Link>
-              </Button>
               <Button type="button" size="sm" variant="ghost" asChild>
                 <Link to="/controllers">
                   <Cpu className="size-4" /> DCS/PLC

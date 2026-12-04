@@ -91,12 +91,12 @@ import { mainEquipmentOptions } from "@/lib/main-equipments";
 export const Route = createFileRoute("/controllers")({
   head: () => ({
     meta: [
-      { title: "DCS/PLC | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { title: "DCS/PLC | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         name: "description",
         content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
       },
-      { property: "og:title", content: "DCS/PLC | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "DCS/PLC | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         property: "og:description",
         content: "DCS ба PLC контроллерын бүртгэл: байршил, загвар, дохионы тоо, насжилт.",
@@ -201,7 +201,7 @@ function ControllersPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -212,13 +212,13 @@ function ControllersPage() {
             aria-label="Үндсэн цэс"
           >
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/">
-                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
+              <Link to="/dashboard">
+                <LayoutDashboard className="size-4" /> Хянах самбар
               </Link>
             </Button>
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/dashboard">
-                <LayoutDashboard className="size-4" /> Хянах самбар
+              <Link to="/">
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэл
               </Link>
             </Button>
             <span className={buttonVariants({ size: "sm" })} aria-current="page">

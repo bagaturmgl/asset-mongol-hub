@@ -68,13 +68,13 @@ import {
 export const Route = createFileRoute("/rsl")({
   head: () => ({
     meta: [
-      { title: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТА ҮТ" },
+      { title: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТАЦ ҮТ" },
       {
         name: "description",
         content:
           "Рентген шуурхай шинжилгээний лаборатори: шингэн дээжний анализатор, Cd-109 үүсгүүр, лаборатори, ДАДАС трасс.",
       },
-      { property: "og:title", content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТА ҮТ" },
+      { property: "og:title", content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТАЦ ҮТ" },
       {
         property: "og:description",
         content: "Рентген шуурхай шинжилгээний лабораторийн тоног төхөөрөмжийн бүртгэл.",
@@ -218,7 +218,7 @@ function RslPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -229,13 +229,13 @@ function RslPage() {
             aria-label="Үндсэн цэс"
           >
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/">
-                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
+              <Link to="/dashboard">
+                <LayoutDashboard className="size-4" /> Хянах самбар
               </Link>
             </Button>
             <Button size="sm" variant="ghost" asChild>
-              <Link to="/dashboard">
-                <LayoutDashboard className="size-4" /> Хянах самбар
+              <Link to="/">
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэл
               </Link>
             </Button>
             <Button size="sm" variant="ghost" asChild>

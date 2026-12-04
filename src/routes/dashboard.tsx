@@ -12,13 +12,13 @@ import { useOnlineStatus } from "@/lib/pwa";
 export const Route = createFileRoute("/dashboard")({
   head: () => ({
     meta: [
-      { title: "Хянах самбар | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { title: "Хянах самбар | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         name: "description",
         content:
           "Мэдрэгч ба хувиргагч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
       },
-      { property: "og:title", content: "Хянах самбар | ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл" },
+      { property: "og:title", content: "Хянах самбар | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
         property: "og:description",
         content: "Тоног төхөөрөмжийн тоо, төрөл, насжилтын нэгдсэн статистик.",
@@ -47,7 +47,7 @@ function DashboardPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -57,14 +57,14 @@ function DashboardPage() {
             className="flex items-center gap-1 rounded-lg border bg-muted/40 p-1"
             aria-label="Үндсэн цэс"
           >
-            <Button size="sm" variant="ghost" asChild>
-              <Link to="/">
-                <List className="size-4" /> ХХХА-н ТТ-н бүртгэлийн жагсаалт
-              </Link>
-            </Button>
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <LayoutDashboard className="size-4" /> Хянах самбар
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/">
+                <List className="size-4" /> ХХХА-н ТТ-н бүртгэл
+              </Link>
+            </Button>
             <Button size="sm" variant="ghost" asChild>
               <Link to="/controllers">
                 <Cpu className="size-4" /> DCS/PLC
