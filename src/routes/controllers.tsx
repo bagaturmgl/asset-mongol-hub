@@ -19,6 +19,7 @@ import {
   Trash2,
   Eye,
   Truck,
+  Flame,
 } from "lucide-react";
 
 import {
@@ -243,6 +244,11 @@ function ControllersPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/gtr">
                 <Truck className="size-4" /> GTR
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/fas">
+                <Flame className="size-4" /> FAS
               </Link>
             </Button>
           </nav>

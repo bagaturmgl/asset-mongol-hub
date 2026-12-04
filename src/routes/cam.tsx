@@ -16,6 +16,7 @@ import {
   Search,
   Trash2,
   Truck,
+  Flame,
 } from "lucide-react";
 
 import {
@@ -257,6 +258,11 @@ function CamPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/gtr">
                 <Truck className="size-4" /> GTR
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/fas">
+                <Flame className="size-4" /> FAS
               </Link>
             </Button>
           </nav>

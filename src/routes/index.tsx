@@ -14,6 +14,7 @@ import {
   MonitorSmartphone,
   Users,
   Truck,
+  Flame,
 } from "lucide-react";
 
 import { DeviceGroupPanel } from "@/components/DeviceGroupPanel";
@@ -25,6 +26,7 @@ import { useDashboardStats } from "@/hooks/useEquipment";
 import {
   useCamItems,
   useControllers,
+  useFas,
   useGtr,
   useRcgItems,
   useRslItems,
@@ -37,6 +39,7 @@ import {
   summarizeCam,
   summarizeControllers,
   summarizeEquipment,
+  summarizeFas,
   summarizeGtr,
   summarizeRcg,
   summarizeRsl,
@@ -50,7 +53,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR бүртгэлийн товч мэдээлэл; мэдрэгч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
+          "ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR, FAS бүртгэлийн товч мэдээлэл; мэдрэгч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
       },
       { property: "og:title", content: "Хянах самбар | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
@@ -84,6 +87,7 @@ function DashboardPage() {
   const cam = useCamItems(signedIn);
   const rcg = useRcgItems(signedIn);
   const gtr = useGtr(signedIn);
+  const fas = useFas(signedIn);
 
   const hasData = dataUpdatedAt > 0;
   const serverUnreachable = online && hasData && (isError || failureCount > 0);
@@ -162,6 +166,11 @@ function DashboardPage() {
                   <Truck className="size-4" /> GTR
                 </Link>
               </Button>
+              <Button size="sm" variant="ghost" asChild>
+                <Link to="/fas">
+                  <Flame className="size-4" /> FAS
+                </Link>
+              </Button>
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -216,10 +225,10 @@ function DashboardPage() {
               Эрхлэгч тус бүрийн тоног төхөөрөмжийн товч мэдээлэл. Картыг дарж бүртгэл рүү орно.
               {!auth.loading &&
                 !signedIn &&
-                " DCS/PLC, RSEL, CAM, RCG, GTR нэвтэрсний дараа харагдана."}
+                " DCS/PLC, RSEL, CAM, RCG, GTR, FAS нэвтэрсний дараа харагдана."}
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             <RegistryCard
               to="/equipment"
               code="ХХХА-н ТТ"
@@ -261,6 +270,13 @@ function DashboardPage() {
               title="Уул тээврийн автоматжуулалт (Питрам, Wialon)"
               icon={Truck}
               {...card(gtr, summarizeGtr)}
+            />
+            <RegistryCard
+              to="/fas"
+              code="FAS"
+              title="Галын дохиоллын автомат систем"
+              icon={Flame}
+              {...card(fas, summarizeFas)}
             />
           </div>
         </section>

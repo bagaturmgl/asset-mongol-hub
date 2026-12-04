@@ -17,6 +17,7 @@ import {
   Search,
   Trash2,
   Truck,
+  Flame,
 } from "lucide-react";
 
 import {
@@ -282,6 +283,11 @@ function GtrPage() {
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <Truck className="size-4" /> GTR
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/fas">
+                <Flame className="size-4" /> FAS
+              </Link>
+            </Button>
           </nav>
         </div>
       </header>
