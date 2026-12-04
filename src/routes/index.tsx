@@ -312,7 +312,9 @@ function Index() {
               </span>
               <div className="min-w-0">
                 <h1 className="text-lg font-semibold tracking-tight">
-                  ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл
+                  {view === "inventory"
+                    ? "ХХХА-н ТТ-н бүртгэлийн жагсаалт"
+                    : "ХМТА ҮТ-н тоног төхөөрөмжийн бүртгэл"}
                 </h1>
                 <p className="text-xs text-muted-foreground">
                   Tag name генератор ба нэгдсэн бүртгэлийн сан
