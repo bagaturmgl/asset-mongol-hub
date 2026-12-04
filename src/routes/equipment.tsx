@@ -23,6 +23,7 @@ import {
   Search,
   Users,
   X,
+  Truck,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useEquipment } from "@/hooks/useEquipment";
@@ -362,6 +363,11 @@ function EquipmentPage() {
               <Button type="button" size="sm" variant="ghost" asChild>
                 <Link to="/rcg">
                   <RadioTower className="size-4" /> RCG
+                </Link>
+              </Button>
+              <Button type="button" size="sm" variant="ghost" asChild>
+                <Link to="/gtr">
+                  <Truck className="size-4" /> GTR
                 </Link>
               </Button>
             </nav>

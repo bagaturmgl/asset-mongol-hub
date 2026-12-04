@@ -15,6 +15,7 @@ import {
   RadioTower,
   Search,
   Trash2,
+  Truck,
 } from "lucide-react";
 
 import {
@@ -219,6 +220,11 @@ function RcgPage() {
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <RadioTower className="size-4" /> RCG
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/gtr">
+                <Truck className="size-4" /> GTR
+              </Link>
+            </Button>
           </nav>
         </div>
       </header>

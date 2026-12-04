@@ -108,9 +108,9 @@ function UsersPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [sections, setSections] = useState<string[]>([]);
-  const [kind, setKind] = useState<"section" | "controller" | "rsl" | "cam" | "rcg" | "editor">(
-    "section",
-  );
+  const [kind, setKind] = useState<
+    "section" | "controller" | "rsl" | "cam" | "rcg" | "gtr" | "editor"
+  >("section");
   const [editing, setEditing] = useState<{ user_id: string; sections: string[] } | null>(null);
   // Устгахаар сонгосон хэрэглэгч — апп доторх баталгаажуулах цонх (хөтчийн confirm() зарим орчинд гарахгүй)
   const [deleting, setDeleting] = useState<SectionUser | null>(null);
@@ -219,6 +219,7 @@ function UsersPage() {
                 ["rsl", "RSL инженер (РШШЛХ)"],
                 ["cam", "CAM инженер (камер, бичигч)"],
                 ["rcg", "RCG инженер (радио холбоо)"],
+                ["gtr", "GTR инженер (УТАТАХ, Питрам)"],
                 ["editor", "Бүх бүртгэл засагч"],
               ] as const
             ).map(([k, label]) => (
@@ -242,15 +243,17 @@ function UsersPage() {
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            {kind === "rcg"
-              ? "Зөвхөн RCG (радио холбоо) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-              : kind === "cam"
-                ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                : kind === "editor"
-                  ? "Бүх бүртгэлийг (тоног төхөөрөмж, DCS/PLC, RSEL) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
-                  : kind === "rsl"
-                    ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                    : "Зөвхөн DCS/PLC бүртгэл нэмж, засварлана. Тоног төхөөрөмжийн бүртгэлийг зөвхөн харна."}
+            {kind === "gtr"
+              ? "Зөвхөн GTR (УТАТАХ — Питрамын тоноглол, Wialon) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+              : kind === "rcg"
+                ? "Зөвхөн RCG (радио холбоо) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                : kind === "cam"
+                  ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                  : kind === "editor"
+                    ? "Бүх бүртгэлийг (ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
+                    : kind === "rsl"
+                      ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                      : "Зөвхөн DCS/PLC бүртгэл нэмж, засварлана. Тоног төхөөрөмжийн бүртгэлийг зөвхөн харна."}
           </p>
         )}
         <Button type="submit" disabled={(kind === "section" && !sections.length) || add.isPending}>
@@ -267,6 +270,8 @@ function UsersPage() {
                 <span className="min-w-0 flex-1 truncate">{u.email}</span>
                 {u.isAdmin ? (
                   <span className="text-muted-foreground">Админ</span>
+                ) : u.isGtrEditor ? (
+                  <span className="text-muted-foreground">GTR инженер</span>
                 ) : u.isRcgEditor ? (
                   <span className="text-muted-foreground">RCG инженер</span>
                 ) : u.isCamEditor ? (
@@ -286,7 +291,8 @@ function UsersPage() {
                       !u.isRslEditor &&
                       !u.isEditor &&
                       !u.isCamEditor &&
-                      !u.isRcgEditor && (
+                      !u.isRcgEditor &&
+                      !u.isGtrEditor && (
                         <Button
                           size="icon"
                           variant="ghost"

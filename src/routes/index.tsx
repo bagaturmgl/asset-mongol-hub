@@ -13,6 +13,7 @@ import {
   LogOut,
   MonitorSmartphone,
   Users,
+  Truck,
 } from "lucide-react";
 
 import { DeviceGroupPanel } from "@/components/DeviceGroupPanel";
@@ -21,7 +22,13 @@ import { RegistryCard, type RegistryCardState } from "@/components/RegistryCard"
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useDashboardStats } from "@/hooks/useEquipment";
-import { useCamItems, useControllers, useRcgItems, useRslItems } from "@/hooks/useRegistries";
+import {
+  useCamItems,
+  useControllers,
+  useGtr,
+  useRcgItems,
+  useRslItems,
+} from "@/hooks/useRegistries";
 import { supabase } from "@/integrations/supabase/client";
 import { summarizeGroups } from "@/lib/dashboard";
 import { sectionLabel } from "@/lib/equipment";
@@ -30,6 +37,7 @@ import {
   summarizeCam,
   summarizeControllers,
   summarizeEquipment,
+  summarizeGtr,
   summarizeRcg,
   summarizeRsl,
   type RegistrySummary,
@@ -42,7 +50,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "ХХХА, DCS/PLC, RSEL, CAM, RCG бүртгэлийн товч мэдээлэл; мэдрэгч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
+          "ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR бүртгэлийн товч мэдээлэл; мэдрэгч, гүйцэтгэх механизм, цацрагийн тоног төхөөрөмж, анализаторын тоо, төрөл, насжилт.",
       },
       { property: "og:title", content: "Хянах самбар | ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл" },
       {
@@ -56,8 +64,8 @@ export const Route = createFileRoute("/")({
   component: DashboardPage,
 });
 
-type RegistryQuery<T> = {
-  data: T[] | undefined;
+type RegistryQuery<D> = {
+  data: D | undefined;
   isError: boolean;
   fetchStatus: "fetching" | "paused" | "idle";
 };
@@ -75,13 +83,14 @@ function DashboardPage() {
   const rsl = useRslItems(signedIn);
   const cam = useCamItems(signedIn);
   const rcg = useRcgItems(signedIn);
+  const gtr = useGtr(signedIn);
 
   const hasData = dataUpdatedAt > 0;
   const serverUnreachable = online && hasData && (isError || failureCount > 0);
 
-  function card<T>(
-    q: RegistryQuery<T>,
-    summarize: (rows: T[]) => RegistrySummary,
+  function card<D>(
+    q: RegistryQuery<D>,
+    summarize: (data: D) => RegistrySummary,
   ): { state: RegistryCardState; summary: RegistrySummary | null } {
     if (auth.loading) return { state: "loading", summary: null };
     if (!signedIn) return { state: "locked", summary: null };
@@ -148,6 +157,11 @@ function DashboardPage() {
                   <RadioTower className="size-4" /> RCG
                 </Link>
               </Button>
+              <Button size="sm" variant="ghost" asChild>
+                <Link to="/gtr">
+                  <Truck className="size-4" /> GTR
+                </Link>
+              </Button>
             </nav>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -200,14 +214,14 @@ function DashboardPage() {
             </h2>
             <p className="text-sm text-muted-foreground">
               Эрхлэгч тус бүрийн тоног төхөөрөмжийн товч мэдээлэл. Картыг дарж бүртгэл рүү орно.
-              {!auth.loading && !signedIn && " DCS/PLC, RSEL, CAM, RCG нэвтэрсний дараа харагдана."}
+              {!auth.loading &&
+                !signedIn &&
+                " DCS/PLC, RSEL, CAM, RCG, GTR нэвтэрсний дараа харагдана."}
             </p>
           </div>
-          {/* lg–2xl: 6 баганат торонд 3 + 2 карт мөрөө дүүргэнэ; 2xl-ээс 5 нэг мөрөнд */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 2xl:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <RegistryCard
               to="/equipment"
-              className="lg:col-span-2 2xl:col-span-1"
               code="ХХХА-н ТТ"
               title="Мэдрэгч, гүйцэтгэх механизм, цацраг, анализатор"
               icon={List}
@@ -215,7 +229,6 @@ function DashboardPage() {
             />
             <RegistryCard
               to="/controllers"
-              className="lg:col-span-2 2xl:col-span-1"
               code="DCS/PLC"
               title="Контроллер, оролт гаралт"
               icon={Cpu}
@@ -223,7 +236,6 @@ function DashboardPage() {
             />
             <RegistryCard
               to="/rsl"
-              className="lg:col-span-2 2xl:col-span-1"
               code="RSEL"
               title="Рентген шуурхай шинжилгээний лаборатори"
               icon={Atom}
@@ -231,7 +243,6 @@ function DashboardPage() {
             />
             <RegistryCard
               to="/cam"
-              className="lg:col-span-3 2xl:col-span-1"
               code="CAM"
               title="Камер, бичигч"
               icon={Cctv}
@@ -239,11 +250,17 @@ function DashboardPage() {
             />
             <RegistryCard
               to="/rcg"
-              className="sm:col-span-2 lg:col-span-3 2xl:col-span-1"
               code="RCG"
               title="Радио холбоо"
               icon={RadioTower}
               {...card(rcg, summarizeRcg)}
+            />
+            <RegistryCard
+              to="/gtr"
+              code="GTR"
+              title="Уул тээврийн автоматжуулалт (Питрам, Wialon)"
+              icon={Truck}
+              {...card(gtr, summarizeGtr)}
             />
           </div>
         </section>
