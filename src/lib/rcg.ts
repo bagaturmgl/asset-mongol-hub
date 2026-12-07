@@ -38,6 +38,7 @@ export type RcgConfig = {
   tei: string | null;
   talkgroup_id: string | null;
   talkgroups: string | null;
+  /** DMO talkgroup — ID эсвэл нэр (жишээ 2000); нэгээс олон бол таслалаар */
   dmo: string | null;
   frequency: string | null;
   tone: string | null;
@@ -50,13 +51,18 @@ export const CONFIG_FIELDS = [
   ["tei", "TEI"],
   ["talkgroup_id", "Talkgroup ID"],
   ["talkgroups", "TMO talkgroup-ууд"],
-  ["dmo", "DMO"],
+  ["dmo", "DMO talkgroup"],
   ["frequency", "Давтамж, МГц"],
   ["tone", "Tone"],
   ["color_code", "Color code"],
   ["radio_id", "Radio ID (DMR)"],
 ] as const;
 export type ConfigKey = (typeof CONFIG_FIELDS)[number][0];
+export const CONFIG_PLACEHOLDER: Partial<Record<ConfigKey, string>> = {
+  talkgroups: "Н.Б.Х, Ө.Н.Х, …",
+  dmo: "2000",
+  frequency: "380.0125",
+};
 
 export const RCG_STATUSES = STATUSES;
 
