@@ -1,4 +1,5 @@
-import { STATUSES } from "@/lib/equipment";
+import { buildCsv, isoDate, pct } from "@/lib/csv";
+import { STATUSES, statusLabel } from "@/lib/equipment";
 
 /** RSL (РШШЛХ) бүртгэлийн нэг бичлэг — public.rsl_equipment. */
 export type RslCategory = "analyzer" | "source" | "lab" | "dadas";
@@ -194,4 +195,81 @@ export function pointRows(i: Pick<RslItem, "points" | "sample_name">): [string, 
   const names = split(i.sample_name);
   const paired = names.length === pts.length;
   return pts.map((p, k) => [p, paired ? names[k]! : null]);
+}
+
+/* ---------- CSV ---------- */
+const CATEGORY_ORDER: RslCategory[] = ["analyzer", "source", "lab", "dadas"];
+
+/** Бүх ангиллыг нэг файлд: ангилал → Tag дарааллаар. Талбар бүр ангиллаас хамааран хоосон байж болно. */
+export function rslToCsv(rows: RslItem[], now = new Date()) {
+  const headers = [
+    "Tag",
+    "Ангилал",
+    "Төрөл, загвар",
+    "ID / код",
+    "Хэсэг",
+    "Секц",
+    "Шугам",
+    "Цэг (Amdel код)",
+    "Дээжний нэр",
+    "ДАДАС трасс",
+    "Харьяалах анализатор",
+    "Үйлдвэрлэгч",
+    "Загварын нэр",
+    "Сериал №",
+    "Үйлдвэрлэсэн он",
+    "Ашиглалтад орсон",
+    "Насжилт / норм, %",
+    "Ашиглалтын коэффициент, %",
+    "Изотоп",
+    "Үүсгүүрийн код / төрөл",
+    "Лавлах идэвх, MBq",
+    "Лавлах идэвхийн огноо",
+    "Одоогийн идэвх, MBq",
+    `Шинэчлэх огноо (${CD109_RENEW_MBQ} MBq)`,
+    "Зөвшөөрлийн дугаар",
+    "Төлөв",
+    "Тэмдэглэл",
+    "Засвар үйлчилгээний түүх",
+  ];
+  const sorted = [...rows].sort(
+    (a, b) =>
+      CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) ||
+      a.tag.localeCompare(b.tag),
+  );
+  const lines = sorted.map((i) => {
+    const src = i.category === "source";
+    const act = src ? cdActivityNow(i, now) : null;
+    return [
+      i.tag,
+      CATEGORY_LABEL[i.category] ?? i.category,
+      i.kind,
+      i.code,
+      i.section,
+      RSL_SECTIONS.find((s) => s.code === i.sub_section)?.label ?? i.sub_section,
+      i.line,
+      i.points,
+      i.sample_name,
+      i.trace,
+      i.analyzer_code,
+      i.manufacturer,
+      i.model,
+      i.serial,
+      i.year,
+      i.commissioned,
+      pct(wear(i, now)),
+      i.utilization === null ? "" : Math.round(i.utilization * 1000) / 10,
+      i.isotope,
+      i.source_code,
+      i.activity_mbq,
+      i.activity_date,
+      act === null ? "" : Math.round(act * 10) / 10,
+      src ? isoDate(cdRenewDate(i)) : "",
+      i.permit_no,
+      statusLabel(i.status),
+      i.notes,
+      i.maintenance_history,
+    ];
+  });
+  return buildCsv(headers, lines);
 }

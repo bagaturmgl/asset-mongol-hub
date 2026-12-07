@@ -1,4 +1,6 @@
-import { STATUSES } from "@/lib/equipment";
+import { buildCsv, pct } from "@/lib/csv";
+import { STATUSES, statusLabel } from "@/lib/equipment";
+import { ownerName } from "@/lib/owners";
 
 /** CAM эрхлэгчийн бүртгэлийн нэг бичлэг — public.cam_equipment. */
 export type CamKind = "NVR" | "IVSS" | "CAM" | "VW" | "FLS" | "OTH";
@@ -86,3 +88,57 @@ export const wear = (i: Pick<CamItem, "year">) => {
   const a = ageYears(i);
   return a === null ? null : a / CAM_NORM_YEARS;
 };
+
+/* ---------- CSV ---------- */
+export function camToCsv(rows: CamItem[]) {
+  const headers = [
+    "Tag",
+    "Эзэмшигч код",
+    "Эзэмшигч нэгж",
+    "Төрөл",
+    "Байршил",
+    "Үйлдвэрлэгч",
+    "Загвар",
+    "Сувгийн багтаамж",
+    "Холбогдсон камер",
+    "Сул суваг",
+    "Сүлжээ",
+    "IP хаяг",
+    "Порт",
+    "Сериал №",
+    "Үйлдвэрлэсэн он",
+    `Насжилт / норм (${CAM_NORM_YEARS} жил), %`,
+    "Төлөв",
+    "Тэмдэглэл",
+    "Засвар үйлчилгээний түүх",
+  ];
+  const order = CAM_KINDS.map((k) => k.code as string);
+  const sorted = [...rows].sort(
+    (a, b) =>
+      a.owner_code.localeCompare(b.owner_code) ||
+      order.indexOf(a.kind) - order.indexOf(b.kind) ||
+      a.tag.localeCompare(b.tag),
+  );
+  const lines = sorted.map((i) => [
+    i.tag,
+    i.owner_code,
+    ownerName(i.owner_code),
+    kindLabel(i.kind),
+    i.location,
+    i.manufacturer,
+    i.model,
+    i.channels,
+    i.cameras,
+    spareChannels(i),
+    NETWORKS.find((n) => n.code === i.network)?.label ?? i.network,
+    i.ip,
+    i.port,
+    i.serial,
+    i.year,
+    pct(wear(i)),
+    statusLabel(i.status),
+    i.notes,
+    i.maintenance_history,
+  ]);
+  return buildCsv(headers, lines);
+}

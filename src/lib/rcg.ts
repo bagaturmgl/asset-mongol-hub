@@ -1,4 +1,6 @@
-import { STATUSES } from "@/lib/equipment";
+import { buildCsv, pct } from "@/lib/csv";
+import { STATUSES, statusLabel } from "@/lib/equipment";
+import { ownerName } from "@/lib/owners";
 
 /** RCG (радио холбоо) бүртгэлийн нэг бичлэг — public.rcg_equipment. */
 export type RcgKind = "PR" | "MR" | "BS" | "RP";
@@ -104,3 +106,55 @@ export function buildRcgTag(
 export const RCG_NORM_YEARS = 10;
 export const wear = (i: Pick<RcgItem, "year">, now = new Date()) =>
   i.year ? Math.max(0, now.getFullYear() - i.year) / RCG_NORM_YEARS : null;
+
+/* ---------- CSV ---------- */
+/** Тохиргооны (rcg_config — ISSI, TEI, ярианы групп, давтамж) мэдээллийг CSV-д оруулахгүй. */
+export function rcgToCsv(rows: RcgItem[]) {
+  const headers = [
+    "Tag",
+    "Эзэмшигч код",
+    "Эзэмшигч нэгж",
+    "Дэд нэгж",
+    "Төрөл",
+    "Хариуцагч",
+    "Байршил",
+    "Үйлдвэрлэгч",
+    "Загвар",
+    "Систем",
+    "Горим",
+    "Сериал №",
+    "Үйлдвэрлэсэн он",
+    `Насжилт / норм (${RCG_NORM_YEARS} жил), %`,
+    "Төлөв",
+    "Тэмдэглэл",
+    "Засвар үйлчилгээний түүх",
+  ];
+  const order = RCG_KINDS.map((k) => k.code as string);
+  const sorted = [...rows].sort(
+    (a, b) =>
+      a.owner_code.localeCompare(b.owner_code) ||
+      (a.sub_unit ?? "").localeCompare(b.sub_unit ?? "") ||
+      order.indexOf(a.kind) - order.indexOf(b.kind) ||
+      a.tag.localeCompare(b.tag),
+  );
+  const lines = sorted.map((i) => [
+    i.tag,
+    i.owner_code,
+    ownerName(i.owner_code),
+    subName(i.owner_code, i.sub_unit),
+    RCG_KINDS.find((k) => k.code === i.kind)?.label ?? i.kind,
+    i.holder,
+    i.location,
+    i.manufacturer,
+    i.model,
+    i.system,
+    i.mode,
+    i.serial,
+    i.year,
+    pct(wear(i)),
+    statusLabel(i.status),
+    i.notes,
+    i.maintenance_history,
+  ]);
+  return buildCsv(headers, lines);
+}

@@ -1,4 +1,6 @@
-import { STATUSES } from "@/lib/equipment";
+import { buildCsv } from "@/lib/csv";
+import { STATUSES, statusLabel } from "@/lib/equipment";
+import { ownerName } from "@/lib/owners";
 
 /**
  * GTR (УТАТАХ — уул тээврийн ажлын технологийн автоматжуулалт) бүртгэл:
@@ -111,3 +113,108 @@ export const byDevice = (a: GtrItem, b: GtrItem) =>
 const fleetNo = (code: string) => Number(code.match(/\d+$/)?.[0] ?? 0);
 export const byMachineCode = (a: string, b: string) =>
   fleetNo(a) - fleetNo(b) || a.localeCompare(b);
+
+/* ---------- CSV ---------- */
+/**
+ * Тоноглол тус бүр нэг мөр, техникийн мэдээлэлтэй. `bare` — тоноглолгүй техник
+ * (төхөөрөмжийн баганууд хоосон мөрөөр) — техникийн жагсаалт бүрэн гарна.
+ */
+export function gtrToCsv(items: GtrItem[], machines: GtrMachine[], bare: GtrMachine[] = []) {
+  const headers = [
+    "Tag",
+    "Техникийн код",
+    "Техникийн нэр",
+    "Техникийн төрөл",
+    "Техникийн загвар",
+    "Даац / багтаамж",
+    "Эзэмшигч код",
+    "Эзэмшигч нэгж",
+    "Питрамд холбогдсон",
+    "Тоноглолын төрөл",
+    "Тоноглол",
+    "Үйлдвэрлэгч",
+    "Загвар",
+    "Сериал №",
+    "Үйлдвэрлэсэн он",
+    "Төлөв",
+    "Тэмдэглэл",
+    "Засвар үйлчилгээний түүх",
+  ];
+  const byCode = new Map(machines.map((m) => [m.code, m]));
+  const machineCols = (m: GtrMachine | undefined, code: string | null) =>
+    m
+      ? [
+          m.code,
+          m.name,
+          machineKindLabel(m.kind),
+          m.model,
+          m.capacity,
+          m.owner_code,
+          ownerName(m.owner_code),
+          m.pitram ? "Тийм" : "Үгүй",
+        ]
+      : [code ?? STOCK, code ? "" : "Склад / суурилуулаагүй", "", "", "", "", "", ""];
+  type Row = { key: string; dev: number; tag: string; cells: unknown[] };
+  const rows: Row[] = [
+    ...items.map((i) => ({
+      key: i.machine_code ?? "",
+      dev: DEVICE_ORDER.indexOf(i.device),
+      tag: i.tag,
+      cells: [
+        i.tag,
+        ...machineCols(i.machine_code ? byCode.get(i.machine_code) : undefined, i.machine_code),
+        i.device,
+        deviceLabel(i.device),
+        i.manufacturer,
+        i.model,
+        i.serial,
+        i.year,
+        statusLabel(i.status),
+        i.notes,
+        i.maintenance_history,
+      ],
+    })),
+    ...bare.map((m) => ({
+      key: m.code,
+      dev: -1,
+      tag: "",
+      cells: ["", ...machineCols(m, m.code), "", "", "", "", "", "", "", m.notes, ""],
+    })),
+  ];
+  // Склад (machine_code хоосон) хамгийн сүүлд
+  rows.sort(
+    (a, b) =>
+      Number(!a.key) - Number(!b.key) ||
+      byMachineCode(a.key, b.key) ||
+      a.dev - b.dev ||
+      a.tag.localeCompare(b.tag),
+  );
+  return buildCsv(
+    headers,
+    rows.map((r) => r.cells),
+  );
+}
+
+export function gtrWialonToCsv(rows: GtrWialon[]) {
+  const headers = [
+    "Эзэмшигч код",
+    "Эзэмшигч нэгж",
+    "Wialon-д холбогдсон техник",
+    "Холбохоор төлөвлөсөн",
+    "Түлшний мэдрэгч төлөвлөсөн",
+    "Тэмдэглэл",
+    "Шинэчилсэн",
+  ];
+  return buildCsv(
+    headers,
+    rows.map((r) => [
+      r.owner_code,
+      ownerName(r.owner_code),
+      r.connected,
+      r.planned,
+      r.fuel_planned,
+      r.notes,
+      r.updated_at?.slice(0, 10),
+    ]),
+  );
+}
