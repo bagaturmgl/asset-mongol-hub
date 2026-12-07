@@ -49,6 +49,7 @@ import { canonicalVendor } from "@/lib/equipment";
 import { OWNER_UNITS, ownerName } from "@/lib/owners";
 import {
   CONFIG_FIELDS,
+  CONFIG_PLACEHOLDER,
   RCG_KINDS,
   RCG_STATUSES,
   SUB_UNITS,
@@ -154,9 +155,12 @@ function RcgPage() {
           i.holder,
           i.location,
           i.system,
+          i.mode,
           i.owner_code,
           ownerName(i.owner_code),
           subName(i.owner_code, i.sub_unit),
+          i.notes,
+          i.maintenance_history,
         ]
           .join(" ")
           .toLowerCase()
@@ -872,6 +876,7 @@ function ItemDialog({
                   <F key={k} label={l}>
                     <Input
                       value={cfg[k]}
+                      placeholder={CONFIG_PLACEHOLDER[k]}
                       onChange={(e) => setCfg((p) => ({ ...p, [k]: e.target.value }))}
                     />
                   </F>

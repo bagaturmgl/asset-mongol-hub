@@ -180,6 +180,12 @@ function RslPage() {
         i.trace,
         i.analyzer_code,
         i.permit_no,
+        i.manufacturer,
+        i.line,
+        i.isotope,
+        i.source_code,
+        i.notes,
+        i.maintenance_history,
       ]
         .join(" ")
         .toLowerCase()

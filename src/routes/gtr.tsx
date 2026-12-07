@@ -197,6 +197,7 @@ function GtrPage() {
       i.model,
       i.serial,
       i.notes,
+      i.maintenance_history,
       i.machine_code,
       machineOf(i.machine_code)?.name,
     ]

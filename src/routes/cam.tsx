@@ -186,6 +186,8 @@ function CamPage() {
           i.serial,
           i.owner_code,
           ownerName(i.owner_code),
+          i.notes,
+          i.maintenance_history,
         ]
           .join(" ")
           .toLowerCase()
