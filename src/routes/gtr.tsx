@@ -8,6 +8,7 @@ import {
   Cctv,
   ChevronDown,
   Cpu,
+  Download,
   Factory,
   LayoutDashboard,
   List,
@@ -65,7 +66,10 @@ import {
   type GtrMachine,
   type GtrMachineKind,
   type GtrWialon,
+  gtrToCsv,
+  gtrWialonToCsv,
 } from "@/lib/gtr";
+import { downloadCsv } from "@/lib/csv";
 import { OWNER_UNITS, ownerName } from "@/lib/owners";
 
 export const Route = createFileRoute("/gtr")({
@@ -221,6 +225,13 @@ function GtrPage() {
     .filter((i) => (device === "all" || i.device === device) && itemMatch(i))
     .sort((a, b) => byMachineCode(a.machine_code ?? "", b.machine_code ?? "") || byDevice(a, b));
 
+  // CSV: "Тоноглол" табд төрлийн шүүлтүүрийг баримтална; "Техник" табд бүх төрөл + тоноглолгүй техник.
+  const csvItems = tab === "list" ? listed : items.filter(itemMatch);
+  const csvBare =
+    tab === "list" && device !== "all"
+      ? []
+      : bare.filter((m) => !terms.length || terms.every((t) => machineText(m).includes(t)));
+
   const toggle = (code: string) =>
     setClosed((p) => {
       const s = new Set(p);
@@ -318,21 +329,42 @@ function GtrPage() {
                   техникийг эзэмшигч нэгжээр бүртгэнэ.
                 </p>
               </div>
-              {auth.canEditGtr && (
-                <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2">
+                {tab === "wialon" ? (
                   <Button
                     variant="outline"
-                    onClick={() =>
-                      setEditingMachine({ kind: "DMP", owner_code: "ROR", pitram: true })
-                    }
+                    disabled={!wialon.length}
+                    title="Wialon — эзэмшигч нэгжээр"
+                    onClick={() => downloadCsv("gtr-wialon", gtrWialonToCsv(wialon))}
                   >
-                    <Plus className="size-4" /> Шинэ техник
+                    <Download className="size-4" /> CSV
                   </Button>
-                  <Button onClick={() => setEditing({ device: "MC", status: "active" })}>
-                    <Plus className="size-4" /> Шинэ тоноглол
+                ) : (
+                  <Button
+                    variant="outline"
+                    disabled={!csvItems.length && !csvBare.length}
+                    title={`Хайлтад тохирсон ${csvItems.length} тоноглол${csvBare.length ? `, тоноглолгүй ${csvBare.length} техник` : ""}`}
+                    onClick={() => downloadCsv("gtr", gtrToCsv(csvItems, machines, csvBare))}
+                  >
+                    <Download className="size-4" /> CSV
                   </Button>
-                </div>
-              )}
+                )}
+                {auth.canEditGtr && (
+                  <>
+                    <Button
+                      variant="outline"
+                      onClick={() =>
+                        setEditingMachine({ kind: "DMP", owner_code: "ROR", pitram: true })
+                      }
+                    >
+                      <Plus className="size-4" /> Шинэ техник
+                    </Button>
+                    <Button onClick={() => setEditing({ device: "MC", status: "active" })}>
+                      <Plus className="size-4" /> Шинэ тоноглол
+                    </Button>
+                  </>
+                )}
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

@@ -7,6 +7,7 @@ import {
   Cctv,
   ChevronDown,
   Cpu,
+  Download,
   Factory,
   LayoutDashboard,
   List,
@@ -63,7 +64,9 @@ import {
   type RcgConfig,
   type RcgItem,
   type RcgKind,
+  rcgToCsv,
 } from "@/lib/rcg";
+import { downloadCsv } from "@/lib/csv";
 
 export const Route = createFileRoute("/rcg")({
   head: () => ({
@@ -183,7 +186,9 @@ function RcgPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">
+                ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
+              </h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -258,19 +263,29 @@ function RcgPage() {
                   ХДХ-ийн радио холбооны групп. Гар, машины станцыг эзэмшигч цех, нэгжээр бүртгэнэ.
                 </p>
               </div>
-              {auth.canEditRcg && (
+              <div className="flex flex-wrap gap-2">
                 <Button
-                  onClick={() =>
-                    setEditing({
-                      kind: tab === "fixed" ? "BS" : "PR",
-                      status: "active",
-                      system: "Tetra",
-                    })
-                  }
+                  variant="outline"
+                  disabled={!shown.length}
+                  title={`Хайлтад тохирсон ${shown.length} бичлэг. Тохиргооны (ISSI, давтамж) мэдээлэл орохгүй.`}
+                  onClick={() => downloadCsv("rcg", rcgToCsv(shown))}
                 >
-                  <Plus className="size-4" /> Шинэ бүртгэл
+                  <Download className="size-4" /> CSV
                 </Button>
-              )}
+                {auth.canEditRcg && (
+                  <Button
+                    onClick={() =>
+                      setEditing({
+                        kind: tab === "fixed" ? "BS" : "PR",
+                        status: "active",
+                        system: "Tetra",
+                      })
+                    }
+                  >
+                    <Plus className="size-4" /> Шинэ бүртгэл
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

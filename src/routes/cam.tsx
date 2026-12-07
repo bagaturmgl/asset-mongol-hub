@@ -8,6 +8,7 @@ import {
   Cctv,
   ChevronDown,
   Cpu,
+  Download,
   Factory,
   LayoutDashboard,
   List,
@@ -56,7 +57,9 @@ import {
   wear,
   type CamItem,
   type CamKind,
+  camToCsv,
 } from "@/lib/cam";
+import { downloadCsv } from "@/lib/csv";
 import { canonicalVendor } from "@/lib/equipment";
 import { OWNER_UNITS, ownerName } from "@/lib/owners";
 
@@ -217,7 +220,9 @@ function CamPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">
+                ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
+              </h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -292,19 +297,29 @@ function CamPage() {
                   Тоног төхөөрөмжийн бүртгэл. Төлөв хянах, гэмтэл, тайлан — camreg системд.
                 </p>
               </div>
-              {auth.canEditCam && (
+              <div className="flex flex-wrap gap-2">
                 <Button
-                  onClick={() =>
-                    setEditing({
-                      kind: tab === "cam" ? "CAM" : tab === "oth" ? "VW" : "NVR",
-                      status: "active",
-                      network: "DSS",
-                    })
-                  }
+                  variant="outline"
+                  disabled={!shown.length}
+                  title={`Хайлтад тохирсон ${shown.length} бичлэг, бүх төрлөөр`}
+                  onClick={() => downloadCsv("cam", camToCsv(shown))}
                 >
-                  <Plus className="size-4" /> Шинэ бүртгэл
+                  <Download className="size-4" /> CSV
                 </Button>
-              )}
+                {auth.canEditCam && (
+                  <Button
+                    onClick={() =>
+                      setEditing({
+                        kind: tab === "cam" ? "CAM" : tab === "oth" ? "VW" : "NVR",
+                        status: "active",
+                        network: "DSS",
+                      })
+                    }
+                  >
+                    <Plus className="size-4" /> Шинэ бүртгэл
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -481,7 +496,7 @@ function RecorderCard({ i, onOpen }: { i: CamItem; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      className="rounded-lg border p-2.5 text-left text-xs hover:bg-muted/40"
+      className="min-w-0 rounded-lg border p-2.5 text-left text-xs hover:bg-muted/40"
     >
       <div className="flex items-start justify-between gap-2">
         <span className="min-w-0">

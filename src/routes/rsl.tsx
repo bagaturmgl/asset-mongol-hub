@@ -7,6 +7,7 @@ import {
   Cctv,
   Atom,
   Cpu,
+  Download,
   Factory,
   LayoutDashboard,
   List,
@@ -53,6 +54,7 @@ import {
   DADAS_TYPES,
   LAB_KINDS,
   RSL_SECTIONS,
+  rslToCsv,
   RSL_STATUSES,
   buildRslTag,
   cdActivityNow,
@@ -66,6 +68,7 @@ import {
   type RslItem,
   type RslTrace,
 } from "@/lib/rsl";
+import { downloadCsv } from "@/lib/csv";
 
 export const Route = createFileRoute("/rsl")({
   head: () => ({
@@ -76,7 +79,10 @@ export const Route = createFileRoute("/rsl")({
         content:
           "Рентген шуурхай шинжилгээний лаборатори: шингэн дээжний анализатор, Cd-109 үүсгүүр, лаборатори, ДАДАС трасс.",
       },
-      { property: "og:title", content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТАЦ ҮТ" },
+      {
+        property: "og:title",
+        content: "RSEL — Рентген шуурхай шинжилгээний лаборатори | ХМТАЦ ҮТ",
+      },
       {
         property: "og:description",
         content: "Рентген шуурхай шинжилгээний лабораторийн тоног төхөөрөмжийн бүртгэл.",
@@ -220,7 +226,9 @@ function RslPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">
+                ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
+              </h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -298,11 +306,21 @@ function RslPage() {
                   Шингэн дээжний анализатор, Cd-109 үүсгүүр, лаборатори, дээж авах трасс (ДАДАС).
                 </p>
               </div>
-              {auth.canEditRsl && (
-                <Button onClick={() => setEditing({ category: tab, status: "active" })}>
-                  <Plus className="size-4" /> Шинэ бүртгэл
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  variant="outline"
+                  disabled={!shown.length}
+                  title={`Хайлтад тохирсон ${shown.length} бичлэг, бүх ангиллаар`}
+                  onClick={() => downloadCsv("rsel", rslToCsv(shown))}
+                >
+                  <Download className="size-4" /> CSV
                 </Button>
-              )}
+                {auth.canEditRsl && (
+                  <Button onClick={() => setEditing({ category: tab, status: "active" })}>
+                    <Plus className="size-4" /> Шинэ бүртгэл
+                  </Button>
+                )}
+              </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
