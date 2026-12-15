@@ -26,7 +26,6 @@ import {
   isStandaloneCode,
   nextAssetSerial,
   PARAMETERS,
-  SECTIONS,
   STATUSES,
   SUB_SECTIONS,
   MAIN_REGISTRY_UNITS,
@@ -65,7 +64,7 @@ type FormState = {
 
 const CUSTOM_EQUIPMENT = "__custom__";
 
-/** Tag name-ээс бүрэлдэхүүнийг задлах (хуучин/дутуу бүртгэлд) */
+/** Tag name-ээс бүрэлдэхүүнийг задлах (талбар нь дутуу бүртгэлийг засахад) */
 function parseTag(tag: string) {
   const parts = tag.split("-");
   if (parts.length < 6) return null;
@@ -79,7 +78,7 @@ function parseTag(tag: string) {
   }
   const m = isa.match(/^([A-Z])([A-Z]{1,2}?)(\d+)$/);
   const fnCodes = FUNCTIONS.map((f) => f.code as string);
-  let parameter = m?.[1] ?? "";
+  const parameter = m?.[1] ?? "";
   let function_code = m?.[2] ?? "";
   if (m && !fnCodes.includes(function_code)) {
     const rest = isa.replace(/\d+$/, "").slice(1);
@@ -205,7 +204,7 @@ export function EquipmentForm({
       setForm((p) => (p.asset_serial === suggestedSerial ? p : { ...p, asset_serial: suggestedSerial }));
   }, [suggestedSerial, serialTouched, editing, form.section]);
 
-  // Vendor / model suggestions — never alter parameter/function
+  // Үйлдвэрлэгч, загварын санал болгох жагсаалт (datalist)
   const manufacturers = useMemo(() => {
     const map = new Map<string, string>();
     for (const i of items) {
