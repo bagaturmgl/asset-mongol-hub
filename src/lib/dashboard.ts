@@ -46,8 +46,7 @@ export function deviceGroupOf(
   // MNU (УТХ): ерөнхий бүлэггүй — төхөөрөмжөөр нь ангилна
   if (isMnu(item.unit))
     return item.parameter === "A" || item.parameter === "V" ? "analyzer" : "radiation";
-  // Хадгалсан category хуучирсан байж болно (позиционер өмнө нь "C" байсан),
-  // тиймээс функц байвал бүлгийг түүнээс дахин тооцно.
+  // Хадгалсан category-д найдахгүй: функц байвал бүлгийг groupOfFunction()-оор дахин тооцно.
   const category =
     item.parameter && item.parameter in STANDALONE_CODES
       ? STANDALONE_CODES[item.parameter]

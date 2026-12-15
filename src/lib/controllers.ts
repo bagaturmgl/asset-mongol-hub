@@ -1,6 +1,7 @@
+import { buildCsv } from "@/lib/csv";
 import { STATUSES, isMnu } from "@/lib/equipment";
 
-/** DCS/PLC контроллер (public.controllers). Зөвхөн нэвтэрсэн хэрэглэгч уншина — OT мэдээлэл. */
+/** DCS/PLC контроллер (public.controllers). Зөвхөн эрхтэй (user_roles-д бичлэгтэй) хэрэглэгч уншина — OT мэдээлэл. */
 export type Controller = {
   id: string;
   tag: string;
@@ -195,10 +196,10 @@ export function controllersToCsv(rows: Controller[], label: (c: Controller) => s
     "Төлөв",
     "Тэмдэглэл",
   ];
-  const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const status = (s: string) => CONTROLLER_STATUSES.find((x) => x.code === s)?.label ?? s;
-  const lines = rows.map((c) =>
-    [
+  return buildCsv(
+    headers,
+    rows.map((c) => [
       c.tag,
       c.ctype,
       label(c),
@@ -225,11 +226,8 @@ export function controllersToCsv(rows: Controller[], label: (c: Controller) => s
       c.ip,
       status(c.status),
       c.notes,
-    ]
-      .map(esc)
-      .join(","),
+    ]),
   );
-  return "\uFEFF" + [headers.map(esc).join(","), ...lines].join("\n");
 }
 
 // MNU-ийн тусгай горим контроллерт хамаарахгүй — ASU, бусад эрхлэгчийн хэсгүүдийг ашиглана.

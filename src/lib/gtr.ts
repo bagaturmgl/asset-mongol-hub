@@ -44,7 +44,7 @@ export type GtrItem = {
   updated_at: string;
 };
 
-/** Wialon: эзэмшигч нэгжээр холбогдсон техникийн тоо (төхөөрөмж тус бүрийн жагсаалт ирэх хүртэл). */
+/** Wialon: эзэмшигч нэгжээр нэгтгэсэн, холбогдсон техникийн тоо (төхөөрөмж тус бүрээр биш). */
 export type GtrWialon = {
   owner_code: string;
   connected: number;
@@ -101,9 +101,6 @@ export function buildGtrTag(
     .map((t) => Number(t.slice(prefix.length, prefix.length + 2)) || 0);
   return `${prefix}${String(Math.max(0, ...used) + 1).padStart(2, "0")}-${i.year ?? "0000"}`;
 }
-
-/** Tag-ийн дугаар: GTR-SBSH21-MAG02-0000 → "02" (body sensor, соронзон датчикийн №) */
-export const tagSeq = (tag: string) => tag.match(/-[A-Z]+(\d{2})-\d{4}$/)?.[1] ?? "";
 
 /** Төрлөөр эрэмбэлэх (MC, ANT, GPS, …) дараа нь Tag-аар */
 export const byDevice = (a: GtrItem, b: GtrItem) =>

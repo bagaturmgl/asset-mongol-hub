@@ -1,3 +1,5 @@
+import { buildCsv } from "@/lib/csv";
+
 export type Equipment = {
   id: string;
   unit: string;
@@ -86,7 +88,6 @@ export const SUB_SECTIONS: Record<string, { code: string; label: string }[]> = {
   PNS: [{ code: "0", label: "0" }],
   RIP: [{ code: "ST", label: "Storage" }],
 };
-export const MAIN_EQUIPMENTS = ["M1", "M2", "M3", "M4", "M5"] as const;
 
 /** Ерөнхий бүлэг — функцээс автоматаар тодорхойлогдоно */
 export const CATEGORIES = [
@@ -416,9 +417,9 @@ export function toCsv(rows: Equipment[]) {
     "Засвар үйлчилгээний түүх",
     "Бүртгэсэн",
   ];
-  const esc = (val: unknown) => `"${String(val ?? "").replace(/"/g, '""')}"`;
-  const lines = rows.map((r) =>
-    [
+  return buildCsv(
+    headers,
+    rows.map((r) => [
       r.tag_name,
       r.asset_serial,
       unitLabel(r.unit),
@@ -442,9 +443,6 @@ export function toCsv(rows: Equipment[]) {
       r.notes,
       r.maintenance_history,
       new Date(r.created_at).toLocaleDateString("mn-MN"),
-    ]
-      .map(esc)
-      .join(","),
+    ]),
   );
-  return "\uFEFF" + [headers.map(esc).join(","), ...lines].join("\n");
 }

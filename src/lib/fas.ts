@@ -1,8 +1,8 @@
 /**
- * FAS (ГАС — галын дохиоллын автомат систем) бүртгэл.
- * 1-р шат: нэгдсэн бүртгэл — загвар тус бүрийн тоо ширхэг (fas_models).
- * Объект (барилга) болон төхөөрөмж тус бүрийн нарийвчилсан бүртгэлийг дараа нь
- * объектоор бөглөх загвараар цуглуулж, тусдаа хүснэгтэд оруулна.
+ * FAS (ГАС — галын дохиоллын автомат систем) бүртгэл:
+ *  - нэгдсэн бүртгэл — загвар тус бүрийн нийт тоо ширхэг (FasModel);
+ *  - объект (барилга, байгууламжийн систем, багц) — FasObject;
+ *  - объектын бүрэлдэхүүн — загвар тус бүрээс объектод хуваарилсан тоо (FasObjectItem).
  */
 export type FasCategory = "CTL" | "EXT" | "PWR" | "COM" | "DET" | "PA";
 
@@ -34,10 +34,6 @@ export const FAS_CATEGORIES: { code: FasCategory; label: string }[] = [
   { code: "DET", label: "Мэдрэгч, дохиологч" },
   { code: "PA", label: "Зарлан мэдээлэл" },
 ];
-export const fasCategoryLabel = (c: string) => FAS_CATEGORIES.find((x) => x.code === c)?.label ?? c;
-
-/** Нарийвчилсан бүртгэлийн Tag-ийн хэлбэр (объектоор бөглөх загвартай ижил). */
-export const FAS_TAG_EXAMPLE = "FAS-OF01-C2KM01-2012";
 
 /** 15-аас дээш жилтэй (доод хязгаар): 4 900 × 50% = 2 450 */
 export const oldAtLeast = (m: Pick<FasModel, "quantity" | "old_share_pct">) =>
