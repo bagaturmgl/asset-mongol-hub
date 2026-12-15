@@ -1,35 +1,24 @@
-# Equipment Hub Mongolia
+# ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
 
-Create an equipment registration and inventory management web app (ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл) in Mongolian.
+Tag name генератор ба нэгдсэн бүртгэлийн сан. Хуудас бүр нэг бүртгэл:
 
-Features needed:
-1. Registration Form:
-- Fields matching the provided spec:
-  - Үйлчилгээ эрхлэгч (Unit: A, B, etc.)
-  - Үндсэн хэсэг (Section: KSI, DTO, IFO, RO, FSO, PNS, etc.)
-  - Дэд хэсэг (Sub-section: e.g. F1)
-  - Үндсэн тоног төхөөрөмж (Main equipment: e.g. M1)
-  - Үндсэн ангилал (Category: Sensor S, Converter C, Actuator A)
-  - Дэд ангилал / Параметр (Dynamic subtype based on category:
-      S -> P Даралт, T Температур, L Түвшин, F Зарцуулалт;
-      C -> C Гүйдлийн, W Чадлын, G Жингийн;
-      A -> V Клапан, S Соленоид, H Гидравлик цилиндр)
-  - Дарааллын дугаар (Sequence: e.g. 001)
-  - Үйлдвэрлэсэн он (Year: e.g. 2026)
-  - Live Tag Name / Serial generator preview box: format '{Unit}-{Section}-{SubSection}-{MainEquip}-{Category}{Subtype}{Seq}-{Year}'
-  - Additional fields: Үйлдвэрлэгч (Manufacturer), Модель (Model), Үйлдвэрийн Сериал № (Factory Serial No), Байршил/Тайлбар (Notes/Location)
-2. Equipment Inventory & List:
-- Data table showing all registered equipment with status, tag, category, manufacturer, model, registration date
-- Search by Tag name, serial number, model, manufacturer
-- Filter by Category, Section, Unit
-- Detailed view modal with QR code generation for the Tag name
-- Export to Excel/CSV functionality
-- Edit and delete equipment entries
-3. Modern, clean industrial UI with dashboard stats (Total equipment, count by category, recent registrations).
+| Хаяг | Бүртгэл |
+| --- | --- |
+| `/` | Хянах самбар — ХХХА-н бүлгүүд (мэдрэгч, гүйцэтгэх механизм, цацраг, анализатор) ба эрхлэгчдийн бүртгэлийн товч |
+| `/equipment` | ХХХА-н ТТ-н бүртгэл (ASU, MNU) — ISA-5.1 Tag name, QR, ашиглалт/засварын түүх, CSV |
+| `/controllers` | DCS/PLC — контроллер, оролт гаралт, нөөц суваг, fieldbus |
+| `/rsl` | RSEL — Рентген шуурхай шинжилгээний лаборатори |
+| `/cam` | CAM — камер, бичигч |
+| `/rcg` | RCG — радио холбоо |
+| `/gtr` | GTR — уул тээврийн автоматжуулалт (Питрам, Wialon) |
+| `/fas` | FAS — галын дохиоллын автомат систем |
+| `/users` | Хэрэглэгч ба эрх (админ) |
+
+Офлайн (PWA) горимтой: суулгаж болох апп, офлайн үед хадгалсан хуулбар харагдана; бичих үйлдэлд сүлжээ шаардлагатай.
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://asset-mongol-hub.lovable.app
+**Live app**: https://xmta-ot-assets.lovable.app
 
 ## Build with Lovable
 
