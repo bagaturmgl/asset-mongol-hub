@@ -54,6 +54,7 @@ import {
 } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
+import { downloadCsv } from "@/lib/csv";
 import { supabase } from "@/integrations/supabase/client";
 import {
   CONTROLLER_STATUSES,
@@ -182,15 +183,7 @@ function ControllersPage() {
     onError: (e: Error) => toast.error(e.message),
   });
 
-  const exportCsv = () => {
-    const blob = new Blob([controllersToCsv(filtered, locationLabel)], {
-      type: "text/csv;charset=utf-8",
-    });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `dcs-plc-${new Date().toISOString().slice(0, 10)}.csv`;
-    a.click();
-  };
+  const exportCsv = () => downloadCsv("dcs-plc", controllersToCsv(filtered, locationLabel));
 
   const canAdd = auth.canEditControllers;
 
@@ -678,7 +671,6 @@ function ControllerDialog({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const auth = useAuth();
   const isNew = !row.id;
   const [v, setV] = useState({
     unit: row.unit ?? "ASU",
@@ -698,7 +690,7 @@ function ControllerDialog({
   const set = (k: keyof typeof v, val: string) => setV((p) => ({ ...p, [k]: val }));
 
   const units = UNITS.filter((u) => controllerUnitAllowed(u.code));
-  const sections = sectionsForUnit(v.unit).filter((s) => !!s);
+  const sections = sectionsForUnit(v.unit);
   const subs = SUB_SECTIONS[v.section] ?? [];
   const mains = v.section && v.sub_section ? mainEquipmentOptions(v.section, v.sub_section) : [];
   const vendorList = useMemo(

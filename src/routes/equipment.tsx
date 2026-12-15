@@ -27,6 +27,7 @@ import {
   Flame,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { downloadCsv } from "@/lib/csv";
 import { useEquipment } from "@/hooks/useEquipment";
 import { useInstallPrompt, useOnlineStatus } from "@/lib/pwa";
 import { OfflineBanner } from "@/components/OfflineBanner";
@@ -297,13 +298,7 @@ function EquipmentPage() {
     search || unit !== ALL || section !== ALL || category !== ALL || parameter !== ALL;
 
   function exportCsv() {
-    const blob = new Blob([toCsv(filtered)], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `tonog-tohooromj-${new Date().toISOString().slice(0, 10)}.csv`;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadCsv("tonog-tohooromj", toCsv(filtered));
     toast.success(`${filtered.length} бүртгэл экспортлогдлоо.`);
   }
 
