@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Equipment } from "@/lib/equipment";
 
-/** Бүртгэлийн жагсаалт, хянах самбар хоёр нэг кэшийг хуваалцана (офлайн хуулбар ч мөн). */
+/** ХХХА-н бүртгэлийн жагсаалт; офлайн хуулбар (offline-cache) ч энэ түлхүүрээр хадгалагдана. */
 export const EQUIPMENT_QUERY_KEY = ["equipment"] as const;
 
 async function fetchAllEquipment(): Promise<Equipment[]> {
