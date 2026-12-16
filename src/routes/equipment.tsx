@@ -26,7 +26,7 @@ import {
   Truck,
   Flame,
 } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
+import { signOut, useAuth } from "@/hooks/useAuth";
 import { downloadCsv } from "@/lib/csv";
 import { useEquipment } from "@/hooks/useEquipment";
 import { useInstallPrompt, useOnlineStatus } from "@/lib/pwa";
@@ -387,7 +387,7 @@ function EquipmentPage() {
               </Button>
             )}
             {auth.user ? (
-              <Button variant="ghost" onClick={() => supabase.auth.signOut()}>
+              <Button variant="ghost" onClick={() => void signOut()}>
                 <LogOut className="size-4" />
                 {auth.isAdmin
                   ? "Админ"

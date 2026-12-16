@@ -13,7 +13,8 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { registerServiceWorker } from "../lib/pwa";
-import { setupQueryPersistence } from "../lib/offline-cache";
+import { clearOfflineCache, setupQueryPersistence } from "../lib/offline-cache";
+import { supabase } from "@/integrations/supabase/client";
 
 function NotFoundComponent() {
   return (
@@ -128,7 +129,23 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   // PWA: офлайн хуулбар сэргээх/хадгалах, service worker бүртгэх (зөвхөн client дээр).
-  useEffect(() => setupQueryPersistence(queryClient), [queryClient]);
+  // Системээс гарахад хуулбарыг устгаж, дахин нэвтрэх хүртэл хадгалахгүй.
+  useEffect(() => {
+    let signedIn = true;
+    const stop = setupQueryPersistence(queryClient, () => signedIn);
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        signedIn = false;
+        void clearOfflineCache(queryClient);
+      } else if (session) {
+        signedIn = true;
+      }
+    });
+    return () => {
+      stop();
+      data.subscription.unsubscribe();
+    };
+  }, [queryClient]);
   useEffect(() => registerServiceWorker(), []);
 
   return (

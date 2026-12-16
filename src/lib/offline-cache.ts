@@ -3,6 +3,8 @@ import type { QueryClient, QueryKey } from "@tanstack/react-query";
 /**
  * TanStack Query-ийн сонгосон query-нүүдийн сүүлийн амжилттай үр дүнг IndexedDB-д
  * хадгалж, дараагийн ачаалалт дээр (офлайн байсан ч) сэргээнэ.
+ * Системээс гарахад (SIGNED_OUT) clearOfflineCache() хуулбарыг устгана — дундын
+ * компьютер дээр дараагийн хүн хөтчийн хэрэгслээр ч унших боломжгүй.
  */
 
 const DB_NAME = "asset-mongol-hub";
@@ -51,8 +53,31 @@ async function idbSet(key: string, value: unknown): Promise<void> {
   });
 }
 
-/** Root дээр нэг удаа дуудна. Буцаах функц нь subscription-ийг цуцална. */
-export function setupQueryPersistence(queryClient: QueryClient): () => void {
+async function idbClear(): Promise<void> {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/** Санах ой дахь бүх query болон IndexedDB-ийн хуулбарыг устгана. */
+export async function clearOfflineCache(queryClient: QueryClient): Promise<void> {
+  queryClient.clear();
+  if (typeof window === "undefined" || !("indexedDB" in window)) return;
+  await idbClear().catch((err) => console.warn("[offline-cache] Устгаж чадсангүй:", err));
+}
+
+/**
+ * Root дээр нэг удаа дуудна. Буцаах функц нь subscription-ийг цуцална.
+ * `canPersist` false үед (системээс гарсны дараа гүйцэх хүсэлт) хадгалахгүй.
+ */
+export function setupQueryPersistence(
+  queryClient: QueryClient,
+  canPersist: () => boolean = () => true,
+): () => void {
   if (typeof window === "undefined" || !("indexedDB" in window)) return () => {};
 
   const persistedHashes = new Set(PERSISTED_QUERY_KEYS.map(keyOf));
@@ -72,6 +97,7 @@ export function setupQueryPersistence(queryClient: QueryClient): () => void {
   // 2) Сүлжээнээс амжилттай татах бүрт хадгалах (setQueryData-гаар сэргээснийг дахин бичихгүй).
   return queryClient.getQueryCache().subscribe((event) => {
     if (event.type !== "updated" || event.action.type !== "success" || event.action.manual) return;
+    if (!canPersist()) return;
     const { query } = event;
     if (!persistedHashes.has(keyOf(query.queryKey))) return;
     const record: Persisted = {

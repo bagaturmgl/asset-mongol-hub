@@ -21,7 +21,7 @@ import { DeviceGroupPanel } from "@/components/DeviceGroupPanel";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { RegistryCard, type RegistryCardState } from "@/components/RegistryCard";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { useAuth } from "@/hooks/useAuth";
+import { signOut, useAuth } from "@/hooks/useAuth";
 import { useDashboardStats } from "@/hooks/useEquipment";
 import {
   useCamItems,
@@ -31,7 +31,6 @@ import {
   useRcgItems,
   useRslItems,
 } from "@/hooks/useRegistries";
-import { supabase } from "@/integrations/supabase/client";
 import { summarizeGroups } from "@/lib/dashboard";
 import { sectionLabel } from "@/lib/equipment";
 import { useInstallPrompt, useOnlineStatus } from "@/lib/pwa";
@@ -187,7 +186,7 @@ function DashboardPage() {
               </Button>
             )}
             {auth.user ? (
-              <Button variant="ghost" onClick={() => supabase.auth.signOut()}>
+              <Button variant="ghost" onClick={() => void signOut()}>
                 <LogOut className="size-4" />
                 {auth.isAdmin
                   ? "Админ"

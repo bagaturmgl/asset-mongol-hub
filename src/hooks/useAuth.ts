@@ -3,6 +3,16 @@ import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { SECTIONS } from "@/lib/equipment";
 
+/**
+ * Системээс гарах. Анхдагч (global) нь бүх төхөөрөмжөөс гаргадаг ч сүлжээгүй үед
+ * алдаа буцаагаад нэвтэрсэн хэвээр үлдээдэг — тэр үед зөвхөн энэ төхөөрөмжөөс гаргана.
+ * Аль ч тохиолдолд SIGNED_OUT үүсч, офлайн хуулбар устна (__root.tsx).
+ */
+export async function signOut() {
+  const { error } = await supabase.auth.signOut();
+  if (error) await supabase.auth.signOut({ scope: "local" });
+}
+
 export type Access = {
   user: User | null;
   isAdmin: boolean;
