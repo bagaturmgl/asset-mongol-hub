@@ -92,6 +92,7 @@ export const SRV_KINDS: Record<SrvGroup, { code: string; label: string }[]> = {
     { code: "OWS", label: "Операторын станц" },
     { code: "AGS", label: "Агрегатын станц" },
     { code: "HMI", label: "HMI панель" },
+    { code: "TC", label: "Thin client" },
     { code: "PC", label: "Бусад" },
   ],
 };
