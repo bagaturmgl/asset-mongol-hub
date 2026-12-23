@@ -18,7 +18,7 @@ export type Access = {
   isAdmin: boolean;
   /** Бүх бүртгэлийг засах эрх (устгах, хэрэглэгч удирдах эрхгүй). */
   isEditor: boolean;
-  /** DCS/PLC, SRV (сервер, станц) бүртгэл нэмэх/засах эрх (админ, контроллерын инженер, бүх бүртгэл засагч). */
+  /** DCS/PLC бүртгэл нэмэх/засах эрх (админ, контроллерын инженер, бүх бүртгэл засагч). */
   canEditControllers: boolean;
   /** RSL (РШШЛХ) бүртгэл нэмэх/засах эрх (админ эсвэл RSL инженер). */
   canEditRsl: boolean;
@@ -30,6 +30,10 @@ export type Access = {
   canEditGtr: boolean;
   /** FAS (галын дохиоллын автомат систем) бүртгэл нэмэх/засах эрх (админ, FAS инженер, бүх бүртгэл засагч). */
   canEditFas: boolean;
+  /** Физик, виртуаль сервер засах эрх: SRV инженер, DCS/PLC инженер, админ, бүх бүртгэл засагч. */
+  canEditSrv: boolean;
+  /** Ажлын станц, HMI засах эрх: ASU HW инженер, DCS/PLC инженер, админ, бүх бүртгэл засагч. */
+  canEditHw: boolean;
   /** Хэрэглэгчид оноосон бүх хэсгийн код (админд хоосон). */
   sections: string[];
   /**
@@ -50,6 +54,8 @@ const EMPTY: Omit<Access, "loading"> = {
   canEditRcg: false,
   canEditGtr: false,
   canEditFas: false,
+  canEditSrv: false,
+  canEditHw: false,
   sections: [],
   section: null,
 };
@@ -102,6 +108,12 @@ export function useAuth(): Access & { canEdit: (section: string) => boolean } {
         ),
         canEditFas: rows.some(
           (r) => r.role === "admin" || r.role === "fas_editor" || r.role === "editor",
+        ),
+        canEditSrv: rows.some((r) =>
+          ["admin", "srv_editor", "controller_editor", "editor"].includes(r.role),
+        ),
+        canEditHw: rows.some((r) =>
+          ["admin", "hw_editor", "controller_editor", "editor"].includes(r.role),
         ),
         sections,
         section: sections.length ? sections.join(", ") : null,

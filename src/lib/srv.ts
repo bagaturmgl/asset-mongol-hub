@@ -3,6 +3,7 @@ import { SECTIONS, STATUSES, SUB_SECTIONS, statusLabel } from "@/lib/equipment";
 import { mainEquipmentOptions } from "@/lib/main-equipments";
 
 /**
+ * Сервер, VM-ийг SRV инженер (Tag: SRV-…), станц, HMI-г ASU HW инженер (Tag: ASU-…) хариуцна.
  * SRV — ҮТ-ийн физик сервер, виртуаль сервер, ажлын станц (public.ot_computers).
  * Гурвуулаа нэг хүснэгтэд, `grp`-ээр ялгана. Сервер дата төвд байрлаж `serves` хэсгүүдэд үйлчилнэ;
  * станц БҮ-ийн хэсэг / дэд хэсэг дээр байрлана.
@@ -159,15 +160,15 @@ export const mainLabel = (i: Pick<SrvItem, "section" | "sub_section" | "main_equ
       )?.label ?? i.main_equipment)
     : null;
 
-/** Tag-ийн угтвар: ASU-IFO-S3-FC-HMI (станц), ASU-DC-HV (сервер), ASU-DC-VM (виртуаль) */
+/** Tag-ийн угтвар: ASU-IFO-S3-FC-HMI (станц), SRV-DC-HV (сервер), SRV-DC-VM (виртуаль) */
 export function srvTagPrefix(
   i: Pick<SrvItem, "grp" | "kind" | "section" | "sub_section" | "main_equipment">,
 ) {
-  if (i.grp === "server") return `ASU-DC-${i.kind}`;
-  if (i.grp === "vm") return "ASU-DC-VM";
+  if (i.grp === "server") return `SRV-DC-${i.kind}`;
+  if (i.grp === "vm") return "SRV-DC-VM";
   return ["ASU", i.section, i.sub_section, i.main_equipment, i.kind].filter(Boolean).join("-");
 }
-/** <угтвар><дугаар>-<он>; VM-д үйлдвэрлэсэн он байхгүй: ASU-DC-VM001 */
+/** <угтвар><дугаар>-<он>; VM-д үйлдвэрлэсэн он байхгүй: SRV-DC-VM001 */
 export function buildSrvTag(
   i: Parameters<typeof srvTagPrefix>[0] & Pick<SrvItem, "year">,
   existing: string[],

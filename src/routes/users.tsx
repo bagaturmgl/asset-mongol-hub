@@ -55,6 +55,8 @@ function roleLabel(u: SectionUser): string | null {
   if (u.isRcgEditor) return "RCG инженер";
   if (u.isGtrEditor) return "GTR инженер";
   if (u.isFasEditor) return "FAS инженер";
+  if (u.isSrvEditor) return "SRV инженер";
+  if (u.isHwEditor) return "ASU HW инженер";
   return null;
 }
 
@@ -123,7 +125,7 @@ function UsersPage() {
   const [password, setPassword] = useState("");
   const [sections, setSections] = useState<string[]>([]);
   const [kind, setKind] = useState<
-    "section" | "controller" | "rsl" | "cam" | "rcg" | "gtr" | "fas" | "editor"
+    "section" | "controller" | "rsl" | "cam" | "rcg" | "gtr" | "fas" | "srv" | "hw" | "editor"
   >("section");
   const [editing, setEditing] = useState<{ user_id: string; sections: string[] } | null>(null);
   // Устгахаар сонгосон хэрэглэгч — апп доторх баталгаажуулах цонх (хөтчийн confirm() зарим орчинд гарахгүй)
@@ -235,6 +237,8 @@ function UsersPage() {
                 ["rcg", "RCG инженер (радио холбоо)"],
                 ["gtr", "GTR инженер (УТАТАХ, Питрам)"],
                 ["fas", "FAS инженер (галын дохиолол)"],
+                ["srv", "SRV инженер (физик, виртуаль сервер)"],
+                ["hw", "ASU HW инженер (ажлын станц, HMI)"],
                 ["editor", "Бүх бүртгэл засагч"],
               ] as const
             ).map(([k, label]) => (
@@ -258,19 +262,23 @@ function UsersPage() {
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
-            {kind === "fas"
-              ? "Зөвхөн FAS (галын дохиоллын автомат систем) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-              : kind === "gtr"
-                ? "Зөвхөн GTR (УТАТАХ — Питрамын тоноглол, Wialon) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                : kind === "rcg"
-                  ? "Зөвхөн RCG (радио холбоо) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                  : kind === "cam"
-                    ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                    : kind === "editor"
-                      ? "Бүх бүртгэлийг (ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR, FAS, SRV) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
-                      : kind === "rsl"
-                        ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
-                        : "DCS/PLC болон SRV (сервер, станц) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."}
+            {kind === "hw"
+              ? "SRV бүртгэлийн зөвхөн ажлын станц, HMI-г нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+              : kind === "srv"
+                ? "SRV бүртгэлийн зөвхөн физик, виртуаль серверийг нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                : kind === "fas"
+                  ? "Зөвхөн FAS (галын дохиоллын автомат систем) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                  : kind === "gtr"
+                    ? "Зөвхөн GTR (УТАТАХ — Питрамын тоноглол, Wialon) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                    : kind === "rcg"
+                      ? "Зөвхөн RCG (радио холбоо) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                      : kind === "cam"
+                        ? "Зөвхөн CAM (камер, бичигч) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                        : kind === "editor"
+                          ? "Бүх бүртгэлийг (ХХХА, DCS/PLC, RSEL, CAM, RCG, GTR, FAS, SRV) нэмж, засварлана. Устгах, хэрэглэгч удирдах эрхгүй."
+                          : kind === "rsl"
+                            ? "Зөвхөн RSL (РШШЛХ) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."
+                            : "DCS/PLC болон SRV (сервер, станц) бүртгэл нэмж, засварлана. Бусад бүртгэлийг зөвхөн харна."}
           </p>
         )}
         <Button type="submit" disabled={(kind === "section" && !sections.length) || add.isPending}>

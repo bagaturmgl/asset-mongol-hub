@@ -13,6 +13,8 @@ const SINGLE_ROLE = {
   rcg: "rcg_editor",
   gtr: "gtr_editor",
   fas: "fas_editor",
+  srv: "srv_editor",
+  hw: "hw_editor",
   editor: "editor",
 } as const satisfies Record<string, AppRole>;
 
@@ -41,6 +43,8 @@ export type SectionUser = {
   isRcgEditor: boolean;
   isGtrEditor: boolean;
   isFasEditor: boolean;
+  isSrvEditor: boolean;
+  isHwEditor: boolean;
   sections: string[];
 };
 
@@ -65,6 +69,8 @@ export const listSectionUsers = createServerFn({ method: "GET" })
         isRcgEditor: false,
         isGtrEditor: false,
         isFasEditor: false,
+        isSrvEditor: false,
+        isHwEditor: false,
         sections: [],
       };
       if (r.role === "admin") u.isAdmin = true;
@@ -75,6 +81,8 @@ export const listSectionUsers = createServerFn({ method: "GET" })
       else if (r.role === "rcg_editor") u.isRcgEditor = true;
       else if (r.role === "gtr_editor") u.isGtrEditor = true;
       else if (r.role === "fas_editor") u.isFasEditor = true;
+      else if (r.role === "srv_editor") u.isSrvEditor = true;
+      else if (r.role === "hw_editor") u.isHwEditor = true;
       else if (r.section && !u.sections.includes(r.section)) u.sections.push(r.section);
       byUser.set(r.user_id, u);
     }
@@ -101,6 +109,16 @@ export const createSectionUser = createServerFn({ method: "POST" })
         }),
         z.object({
           kind: z.literal("editor"),
+          email: z.string().email(),
+          password: z.string().min(8),
+        }),
+        z.object({
+          kind: z.literal("srv"),
+          email: z.string().email(),
+          password: z.string().min(8),
+        }),
+        z.object({
+          kind: z.literal("hw"),
           email: z.string().email(),
           password: z.string().min(8),
         }),

@@ -140,8 +140,8 @@ function SrvPage() {
   const [area, setArea] = useState(ALL);
   const [editing, setEditing] = useState<Partial<SrvItem> | null>(null);
   const [deleting, setDeleting] = useState<SrvItem | null>(null);
-  // Серверүүдийг засах эрх DCS/PLC бүртгэлийнхтэй ижил (can_edit_ot_computers)
-  const canEdit = auth.canEditControllers;
+  // Сервер, VM — SRV инженер; станц, HMI — ASU HW инженер; DCS/PLC инженер хоёуланг
+  const canEdit = (g: SrvGroup) => (g === "station" ? auth.canEditHw : auth.canEditSrv);
 
   const q = useQuery({
     queryKey: ["srv-items"],
@@ -280,7 +280,8 @@ function SrvPage() {
               <div>
                 <h2 className="text-xl font-semibold tracking-tight">SRV — ҮТ сервер, станц</h2>
                 <p className="text-sm text-muted-foreground">
-                  Серверүүд дата төвд, ажлын станц, HMI панель БҮ-ийн хэсгүүд дээр байрлана.
+                  Сервер — дата төвд, SRV инженер. Ажлын станц, HMI — БҮ-ийн хэсгүүд дээр, ASU HW
+                  инженер.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -292,7 +293,7 @@ function SrvPage() {
                 >
                   <Download className="size-4" /> CSV
                 </Button>
-                {canEdit && (
+                {canEdit(tab) && (
                   <Button
                     onClick={() =>
                       setEditing({
@@ -406,7 +407,7 @@ function SrvPage() {
           key={editing.id ?? "new"}
           row={editing}
           all={items}
-          canEdit={canEdit}
+          canEdit={canEdit(editing.grp ?? "station")}
           canDelete={auth.isAdmin}
           onDelete={(i) => {
             setEditing(null);

@@ -972,6 +972,7 @@ export type Database = {
     Functions: {
       can_edit_cam: { Args: { _user_id: string }; Returns: boolean }
       can_edit_controllers: { Args: { _user_id: string }; Returns: boolean }
+      can_edit_ot_computers: { Args: { _user_id: string; _grp: string }; Returns: boolean }
       can_edit_fas: { Args: { _user_id: string }; Returns: boolean }
       can_edit_gtr: { Args: { _user_id: string }; Returns: boolean }
       can_edit_rcg: { Args: { _user_id: string }; Returns: boolean }
@@ -1011,6 +1012,8 @@ export type Database = {
         | "rcg_editor"
         | "gtr_editor"
         | "fas_editor"
+        | "srv_editor"
+        | "hw_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1148,6 +1151,8 @@ export const Constants = {
         "rcg_editor",
         "gtr_editor",
         "fas_editor",
+        "srv_editor",
+        "hw_editor",
       ],
     },
   },
