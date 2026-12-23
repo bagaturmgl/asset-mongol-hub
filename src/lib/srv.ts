@@ -29,11 +29,12 @@ export type SrvItem = {
   serves: string | null;
   /** Физик серверийн кластер */
   cluster: string | null;
-  /** VM-ийн хост эсвэл кластер */
+  /** VM: хост эсвэл кластер; станц: дамжиж ажилладаг сервер(үүд)-ийн нэр, таслалаар */
   host: string | null;
   powered_on: boolean | null;
   os: string | null;
   software: string | null;
+  /** Шууд холбогдсон контроллерын Tag, таслалаар (агрегатын станц → PLC) */
   controllers: string | null;
   manufacturer: string | null;
   model: string | null;
@@ -128,6 +129,29 @@ export const areasOf = (
 export const inArea = (i: Parameters<typeof areasOf>[0], area: string) =>
   areasOf(i).some((a) => a === area || a.startsWith(`${area}-`));
 
+/** "a, b; c" → ["a", "b", "c"] */
+export const splitList = (s: string | null | undefined) => [
+  ...new Set(
+    (s ?? "")
+      .split(/[,;]+/)
+      .map((x) => x.trim())
+      .filter(Boolean),
+  ),
+];
+/** Серверээс хамаарах станц, VM: `host` нь серверийн нэр, VM-д кластер нь ч байж болно */
+export function dependentsOf(server: SrvItem, all: SrvItem[]): SrvItem[] {
+  if (server.grp === "station") return [];
+  const name = server.name?.toLowerCase();
+  const cluster = server.cluster === "Standalone" ? null : server.cluster?.toLowerCase();
+  return all.filter((i) => {
+    if (i.id === server.id || i.grp === "server") return false;
+    const hosts = splitList(i.host).map((h) => h.toLowerCase());
+    return (
+      (!!name && hosts.includes(name)) || (i.grp === "vm" && !!cluster && hosts.includes(cluster))
+    );
+  });
+}
+
 export const mainLabel = (i: Pick<SrvItem, "section" | "sub_section" | "main_equipment">) =>
   i.main_equipment
     ? (mainEquipmentOptions(i.section ?? "", i.sub_section ?? "").find(
@@ -198,7 +222,7 @@ export function srvToCsv(rows: SrvItem[]) {
     "Rack",
     "Үйлчилдэг хэсэг",
     "Кластер",
-    "Хост",
+    "Хост / холбогдсон сервер",
     "Асаалттай",
     "Үйлдлийн систем",
     "ҮС-ийн дэмжлэг дууссан",

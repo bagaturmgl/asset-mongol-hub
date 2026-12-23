@@ -44,6 +44,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
+import { useControllers } from "@/hooks/useRegistries";
 import { supabase } from "@/integrations/supabase/client";
 import {
   SRV_AREAS,
@@ -52,10 +53,12 @@ import {
   SRV_STATUSES,
   areasOf,
   buildSrvTag,
+  dependentsOf,
   inArea,
   mainLabel,
   osExpired,
   parseServes,
+  splitList,
   srvAge,
   srvKindLabel,
   srvTagPrefix,
@@ -502,6 +505,18 @@ const STATION_COLS: Col[] = [
     ),
   ],
   ["Үүрэг / систем", roleCell],
+  [
+    "Холболт",
+    (i) =>
+      i.host || i.controllers ? (
+        <span className="block min-w-32">
+          {i.host && <span className="block">Сервер: {i.host}</span>}
+          {i.controllers && <span className="block font-mono">{i.controllers}</span>}
+        </span>
+      ) : (
+        "—"
+      ),
+  ],
   ["Загвар", (i) => [i.manufacturer, i.model].filter(Boolean).join(" ") || "—"],
   ["Үйлдлийн систем", (i) => <Os os={i.os} />],
   ["Он", year],
@@ -627,6 +642,55 @@ function Pick({
   );
 }
 
+/** Таслалаар тусгаарласан жагсаалт: сонгож нэмнэ, гараар ч засна */
+function ListInput({
+  value,
+  onChange,
+  options,
+  disabled,
+  placeholder,
+  label,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: [string, string][];
+  disabled: boolean;
+  placeholder: string;
+  label: string;
+}) {
+  const picked = splitList(value);
+  const rest = options.filter(([v]) => !picked.includes(v));
+  return (
+    <div className="grid gap-1.5 sm:col-span-2">
+      <span className="text-xs text-muted-foreground">{label}</span>
+      <div className="flex flex-wrap gap-2">
+        <Input
+          className="min-w-48 flex-1"
+          aria-label={label}
+          value={value}
+          disabled={disabled}
+          placeholder={placeholder}
+          onChange={(e) => onChange(e.target.value)}
+        />
+        {!disabled && rest.length > 0 && (
+          <Select value="" onValueChange={(x) => x && onChange([...picked, x].join(", "))}>
+            <SelectTrigger className="w-full sm:w-52" aria-label={`${label} — жагсаалтаас нэмэх`}>
+              <SelectValue placeholder="Жагсаалтаас нэмэх" />
+            </SelectTrigger>
+            <SelectContent>
+              {rest.map(([v, l]) => (
+                <SelectItem key={v} value={v}>
+                  {l}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const STR = [
   "name",
   "role",
@@ -737,6 +801,19 @@ function ItemDialog({
     !NUM.some(bad);
 
   const mains = mainEquipmentOptions(section, sub);
+  const plcs = useControllers(station);
+  // Станцын хэсэгт үйлчилдэг сервер, тухайн хэсгийн контроллер жагсаалтын эхэнд
+  const here = `${section}-${sub}`;
+  const serverOptions = all
+    .filter((i) => i.grp !== "station" && i.name && i.kind !== "HV" && i.kind !== "STO")
+    .sort((a, b) => Number(inArea(b, here)) - Number(inArea(a, here)))
+    .map((i): [string, string] => [i.name!, i.serves ? `${i.name} (${i.serves})` : i.name!]);
+  const near = (c: { section: string; sub_section: string | null }) =>
+    Number(c.section === section) + Number(c.section === section && c.sub_section === sub);
+  const plcOptions = [...(plcs.data ?? [])]
+    .sort((a, b) => near(b) - near(a) || a.tag.localeCompare(b.tag))
+    .map((c): [string, string] => [c.tag, c.tag]);
+  const dependents = isNew ? [] : dependentsOf(row as SrvItem, all);
   const hosts = [
     ...new Set(
       all
@@ -935,7 +1012,6 @@ function ItemDialog({
             {station && (
               <>
                 <F label="HMI / SCADA програм">{In("software", "FLSmidth ECS")}</F>
-                <F label="Холбогдсон контроллер (Tag)">{In("controllers", "ASU-IFO-S3-DCS")}</F>
                 <F label="Дэлгэцийн тоо">{Nu("screens")}</F>
               </>
             )}
@@ -960,6 +1036,26 @@ function ItemDialog({
                 <F label={vm ? "vCPU" : "Нийт цөм"}>{Nu("cores")}</F>
                 <F label="RAM, GB">{Nu("ram_gb")}</F>
                 <F label={vm ? "Диск, TB" : "Диск (RAID дараа), TB"}>{Nu("disk_tb")}</F>
+              </>
+            )}
+            {station && (
+              <>
+                <ListInput
+                  label="Холбогдсон сервер (DCS серверээр дамжих станц)"
+                  value={v.host}
+                  onChange={(x) => set("host", x)}
+                  options={serverOptions}
+                  disabled={ro}
+                  placeholder="ecs5271svr01, ecs5271svr02"
+                />
+                <ListInput
+                  label="Холбогдсон контроллер (PLC-тэй шууд холбогдох станц)"
+                  value={v.controllers}
+                  onChange={(x) => set("controllers", x)}
+                  options={plcOptions}
+                  disabled={ro}
+                  placeholder="ASU-FSO-CC-PF1-PLC"
+                />
               </>
             )}
             <F label="IP хаяг">{In("ip", "", !ipOk)}</F>
@@ -989,6 +1085,23 @@ function ItemDialog({
               />
             </F>
           </div>
+          {!station && !isNew && (
+            <section className="rounded-lg border bg-muted/30 p-3 text-sm">
+              <h3 className="font-medium">Энэ серверээс хамаарах ({dependents.length})</h3>
+              {dependents.length ? (
+                <ul className="mt-1 space-y-0.5 text-xs">
+                  {dependents.map((d) => (
+                    <li key={d.id}>
+                      <span className="font-mono">{d.tag}</span> ·{" "}
+                      {d.role ?? d.location ?? srvKindLabel(d)}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-xs text-muted-foreground">Холбогдсон станц, VM алга.</p>
+              )}
+            </section>
+          )}
           <div className="flex flex-wrap justify-between gap-2">
             {canDelete && !isNew ? (
               <Button
