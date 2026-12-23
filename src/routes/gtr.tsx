@@ -19,6 +19,7 @@ import {
   Trash2,
   Truck,
   Flame,
+  Server,
 } from "lucide-react";
 
 import {
@@ -298,6 +299,11 @@ function GtrPage() {
             <Button size="sm" variant="ghost" asChild>
               <Link to="/fas">
                 <Flame className="size-4" /> FAS
+              </Link>
+            </Button>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/srv">
+                <Server className="size-4" /> SRV
               </Link>
             </Button>
           </nav>

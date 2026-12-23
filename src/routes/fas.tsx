@@ -10,6 +10,7 @@ import {
   Cpu,
   Factory,
   Flame,
+  Server,
   Info,
   LayoutDashboard,
   List,
@@ -253,6 +254,11 @@ function FasPage() {
             <span className={buttonVariants({ size: "sm" })} aria-current="page">
               <Flame className="size-4" /> FAS
             </span>
+            <Button size="sm" variant="ghost" asChild>
+              <Link to="/srv">
+                <Server className="size-4" /> SRV
+              </Link>
+            </Button>
           </nav>
         </div>
       </header>

@@ -19,6 +19,7 @@ import { Route as FasRouteImport } from './routes/fas'
 import { Route as GtrRouteImport } from './routes/gtr'
 import { Route as RcgRouteImport } from './routes/rcg'
 import { Route as RslRouteImport } from './routes/rsl'
+import { Route as SrvRouteImport } from './routes/srv'
 import { Route as UsersRouteImport } from './routes/users'
 
 const IndexRoute = IndexRouteImport.update({
@@ -71,6 +72,11 @@ const RslRoute = RslRouteImport.update({
   path: '/rsl',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SrvRoute = SrvRouteImport.update({
+  id: '/srv',
+  path: '/srv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UsersRoute = UsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
+  '/srv': typeof SrvRoute
   '/users': typeof UsersRoute
 }
 export interface FileRoutesByTo {
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
+  '/srv': typeof SrvRoute
   '/users': typeof UsersRoute
 }
 export interface FileRoutesById {
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/gtr': typeof GtrRoute
   '/rcg': typeof RcgRoute
   '/rsl': typeof RslRoute
+  '/srv': typeof SrvRoute
   '/users': typeof UsersRoute
 }
 export interface FileRouteTypes {
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/gtr'
     | '/rcg'
     | '/rsl'
+    | '/srv'
     | '/users'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/gtr'
     | '/rcg'
     | '/rsl'
+    | '/srv'
     | '/users'
   id:
     | '__root__'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/gtr'
     | '/rcg'
     | '/rsl'
+    | '/srv'
     | '/users'
   fileRoutesById: FileRoutesById
 }
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   GtrRoute: typeof GtrRoute
   RcgRoute: typeof RcgRoute
   RslRoute: typeof RslRoute
+  SrvRoute: typeof SrvRoute
   UsersRoute: typeof UsersRoute
 }
 
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RslRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/srv': {
+      id: '/srv'
+      path: '/srv'
+      fullPath: '/srv'
+      preLoaderRoute: typeof SrvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/users': {
       id: '/users'
       path: '/users'
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   GtrRoute: GtrRoute,
   RcgRoute: RcgRoute,
   RslRoute: RslRoute,
+  SrvRoute: SrvRoute,
   UsersRoute: UsersRoute,
 }
 export const routeTree = rootRouteImport

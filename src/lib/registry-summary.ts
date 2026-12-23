@@ -6,6 +6,7 @@ import { isRecorder, spareChannels, type CamItem } from "@/lib/cam";
 import { isDigital, isFixed, type RcgItem } from "@/lib/rcg";
 import type { GtrItem, GtrMachine, GtrWialon } from "@/lib/gtr";
 import { oldAtLeast, type FasModel, type FasObject, type FasObjectItem } from "@/lib/fas";
+import { osExpired, type SrvItem } from "@/lib/srv";
 
 /**
  * Хянах самбарын "Эрхлэгчдийн бүртгэл" картууд. Тооцоо нь бүртгэл бүрийн
@@ -185,6 +186,20 @@ export function summarizeFas({
       },
       { label: "Мэдрэгч, дохиологч", value: n(det) },
       { label: "15-аас дээш жилтэй мэдрэгч", value: old ? `≥ ${n(old)}` : "—", tone: warnIf(old) },
+    ],
+  };
+}
+
+export function summarizeSrv(items: SrvItem[]): RegistrySummary {
+  const count = (g: SrvItem["grp"]) => items.filter((i) => i.grp === g).length;
+  const expired = items.filter((i) => osExpired(i.os)).length;
+  return {
+    total: items.length,
+    totalLabel: "сервер, станц",
+    lines: [
+      { label: "Станц, HMI", value: n(count("station")) },
+      { label: "Физик · виртуаль", value: `${n(count("server"))} · ${n(count("vm"))}` },
+      { label: "ҮС-ийн дэмжлэг дууссан", value: n(expired), tone: warnIf(expired) },
     ],
   };
 }

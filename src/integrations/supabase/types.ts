@@ -565,6 +565,121 @@ export type Database = {
         }
         Relationships: []
       }
+      ot_computers: {
+        Row: {
+          cluster: string | null
+          controllers: string | null
+          cores: number | null
+          cpu: string | null
+          created_at: string
+          disk_tb: number | null
+          grp: string
+          host: string | null
+          id: string
+          ip: string | null
+          kind: string
+          location: string | null
+          main_equipment: string | null
+          maintenance_history: string | null
+          manufacturer: string | null
+          model: string | null
+          name: string | null
+          notes: string | null
+          os: string | null
+          powered_on: boolean | null
+          rack: string | null
+          ram_gb: number | null
+          responsible: string | null
+          role: string | null
+          screens: number | null
+          section: string | null
+          serial: string | null
+          serves: string | null
+          software: string | null
+          status: string
+          sub_section: string | null
+          tag: string
+          threads: number | null
+          updated_at: string
+          year: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          cluster?: string | null
+          controllers?: string | null
+          cores?: number | null
+          cpu?: string | null
+          created_at?: string
+          disk_tb?: number | null
+          grp: string
+          host?: string | null
+          id?: string
+          ip?: string | null
+          kind: string
+          location?: string | null
+          main_equipment?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name?: string | null
+          notes?: string | null
+          os?: string | null
+          powered_on?: boolean | null
+          rack?: string | null
+          ram_gb?: number | null
+          responsible?: string | null
+          role?: string | null
+          screens?: number | null
+          section?: string | null
+          serial?: string | null
+          serves?: string | null
+          software?: string | null
+          status?: string
+          sub_section?: string | null
+          tag: string
+          threads?: number | null
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          cluster?: string | null
+          controllers?: string | null
+          cores?: number | null
+          cpu?: string | null
+          created_at?: string
+          disk_tb?: number | null
+          grp?: string
+          host?: string | null
+          id?: string
+          ip?: string | null
+          kind?: string
+          location?: string | null
+          main_equipment?: string | null
+          maintenance_history?: string | null
+          manufacturer?: string | null
+          model?: string | null
+          name?: string | null
+          notes?: string | null
+          os?: string | null
+          powered_on?: boolean | null
+          rack?: string | null
+          ram_gb?: number | null
+          responsible?: string | null
+          role?: string | null
+          screens?: number | null
+          section?: string | null
+          serial?: string | null
+          serves?: string | null
+          software?: string | null
+          status?: string
+          sub_section?: string | null
+          tag?: string
+          threads?: number | null
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: []
+      }
       rcg_config: {
         Row: {
           color_code: string | null

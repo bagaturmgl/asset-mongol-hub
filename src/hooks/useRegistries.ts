@@ -7,15 +7,16 @@ import type { FasModel, FasObject, FasObjectItem } from "@/lib/fas";
 import type { GtrItem, GtrMachine, GtrWialon } from "@/lib/gtr";
 import type { RcgItem } from "@/lib/rcg";
 import type { RslItem } from "@/lib/rsl";
+import type { SrvItem } from "@/lib/srv";
 
 /**
- * Эрхлэгчдийн бүртгэлүүд (DCS/PLC, RSEL, CAM, RCG, GTR, FAS) — хянах самбарын товч мэдээлэлд.
+ * Эрхлэгчдийн бүртгэлүүд (DCS/PLC, RSEL, CAM, RCG, GTR, FAS, SRV) — хянах самбарын товч мэдээлэлд.
  * Query key, select нь тухайн бүртгэлийн хуудастайгаа ижил тул кэшээ хуваалцана.
  * RLS: зөвхөн эрхтэй (user_roles-д бичлэгтэй) нэвтэрсэн хэрэглэгч уншина.
  */
 function useRegistry<T>(
   key: string,
-  table: "controllers" | "rsl_equipment" | "cam_equipment" | "rcg_equipment",
+  table: "controllers" | "rsl_equipment" | "cam_equipment" | "rcg_equipment" | "ot_computers",
   enabled: boolean,
 ) {
   return useQuery({
@@ -37,6 +38,8 @@ export const useCamItems = (enabled: boolean) =>
   useRegistry<CamItem>("cam-items", "cam_equipment", enabled);
 export const useRcgItems = (enabled: boolean) =>
   useRegistry<RcgItem>("rcg-items", "rcg_equipment", enabled);
+export const useSrvItems = (enabled: boolean) =>
+  useRegistry<SrvItem>("srv-items", "ot_computers", enabled);
 
 async function selectAll<T>(
   table:

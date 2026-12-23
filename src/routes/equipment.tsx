@@ -25,6 +25,7 @@ import {
   X,
   Truck,
   Flame,
+  Server,
 } from "lucide-react";
 import { signOut, useAuth } from "@/hooks/useAuth";
 import { downloadCsv } from "@/lib/csv";
@@ -369,6 +370,11 @@ function EquipmentPage() {
               <Button type="button" size="sm" variant="ghost" asChild>
                 <Link to="/fas">
                   <Flame className="size-4" /> FAS
+                </Link>
+              </Button>
+              <Button size="sm" variant="ghost" asChild>
+                <Link to="/srv">
+                  <Server className="size-4" /> SRV
                 </Link>
               </Button>
             </nav>
