@@ -18,8 +18,10 @@ export type Access = {
   isAdmin: boolean;
   /** Бүх бүртгэлийг засах эрх (устгах, хэрэглэгч удирдах эрхгүй). */
   isEditor: boolean;
-  /** DCS/PLC бүртгэл нэмэх/засах эрх (админ, контроллерын инженер, бүх бүртгэл засагч). */
+  /** DCS/PLC бүртгэл нэмэх/засах эрх (админ, ASU инженер, бүх бүртгэл засагч). */
   canEditControllers: boolean;
+  /** DCS/PLC-ийн зөвхөн Fieldbus холболтын тоо засах эрх: SRV админ (бүрэн засах эрхтэй бол энэ хамаагүй). */
+  canEditFieldbus: boolean;
   /** RSL (РШШЛХ) бүртгэл нэмэх/засах эрх (админ эсвэл RSL инженер). */
   canEditRsl: boolean;
   /** CAM (камер, бичигч) бүртгэл нэмэх/засах эрх (админ, CAM инженер, бүх бүртгэл засагч). */
@@ -30,10 +32,10 @@ export type Access = {
   canEditGtr: boolean;
   /** FAS (галын дохиоллын автомат систем) бүртгэл нэмэх/засах эрх (админ, FAS инженер, бүх бүртгэл засагч). */
   canEditFas: boolean;
-  /** Физик, виртуаль сервер засах эрх: SRV инженер, DCS/PLC инженер, админ, бүх бүртгэл засагч. */
+  /** Физик, виртуаль сервер засах эрх: SRV админ, админ, бүх бүртгэл засагч. */
   canEditSrv: boolean;
-  /** Ажлын станц, HMI засах эрх: ASU HW инженер, DCS/PLC инженер, админ, бүх бүртгэл засагч. */
-  canEditHw: boolean;
+  /** Ажлын станц, HMI засах эрх: ASU инженер, админ, бүх бүртгэл засагч. */
+  canEditStations: boolean;
   /** Хэрэглэгчид оноосон бүх хэсгийн код (админд хоосон). */
   sections: string[];
   /**
@@ -49,13 +51,14 @@ const EMPTY: Omit<Access, "loading"> = {
   isAdmin: false,
   isEditor: false,
   canEditControllers: false,
+  canEditFieldbus: false,
   canEditRsl: false,
   canEditCam: false,
   canEditRcg: false,
   canEditGtr: false,
   canEditFas: false,
   canEditSrv: false,
-  canEditHw: false,
+  canEditStations: false,
   sections: [],
   section: null,
 };
@@ -91,9 +94,10 @@ export function useAuth(): Access & { canEdit: (section: string) => boolean } {
         user,
         isAdmin: rows.some((r) => r.role === "admin"),
         isEditor,
-        canEditControllers: rows.some(
-          (r) => r.role === "admin" || r.role === "controller_editor" || r.role === "editor",
+        canEditControllers: rows.some((r) =>
+          ["admin", "controller_editor", "editor"].includes(r.role),
         ),
+        canEditFieldbus: rows.some((r) => r.role === "srv_editor"),
         canEditRsl: rows.some(
           (r) => r.role === "admin" || r.role === "rsl_editor" || r.role === "editor",
         ),
@@ -109,11 +113,9 @@ export function useAuth(): Access & { canEdit: (section: string) => boolean } {
         canEditFas: rows.some(
           (r) => r.role === "admin" || r.role === "fas_editor" || r.role === "editor",
         ),
-        canEditSrv: rows.some((r) =>
-          ["admin", "srv_editor", "controller_editor", "editor"].includes(r.role),
-        ),
-        canEditHw: rows.some((r) =>
-          ["admin", "hw_editor", "controller_editor", "editor"].includes(r.role),
+        canEditSrv: rows.some((r) => ["admin", "srv_editor", "editor"].includes(r.role)),
+        canEditStations: rows.some((r) =>
+          ["admin", "controller_editor", "editor"].includes(r.role),
         ),
         sections,
         section: sections.length ? sections.join(", ") : null,

@@ -187,6 +187,8 @@ function ControllersPage() {
   const exportCsv = () => downloadCsv("dcs-plc", controllersToCsv(filtered, locationLabel));
 
   const canAdd = auth.canEditControllers;
+  // SRV админ зөвхөн Fieldbus холболтын тоог засна
+  const canOpenEdit = auth.canEditControllers || auth.canEditFieldbus;
 
   return (
     <div className="min-h-screen bg-background">
@@ -197,7 +199,9 @@ function ControllersPage() {
               <Factory className="size-5" />
             </span>
             <div className="min-w-0">
-              <h1 className="text-lg font-semibold tracking-tight">ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл</h1>
+              <h1 className="text-lg font-semibold tracking-tight">
+                ХМТАЦ-ийн ҮТ-н тоног төхөөрөмжийн бүртгэл
+              </h1>
               <p className="text-xs text-muted-foreground">
                 Tag name генератор ба нэгдсэн бүртгэлийн сан
               </p>
@@ -418,7 +422,7 @@ function ControllersPage() {
                               >
                                 <Eye className="size-4" />
                               </Button>
-                              {auth.canEditControllers && (
+                              {canOpenEdit && (
                                 <Button
                                   size="icon"
                                   variant="ghost"
@@ -459,7 +463,7 @@ function ControllersPage() {
           c={viewing}
           onClose={() => setViewing(null)}
           onEdit={
-            auth.canEditControllers
+            canOpenEdit
               ? () => {
                   setEditing(viewing);
                   setViewing(null);
@@ -469,10 +473,21 @@ function ControllersPage() {
         />
       )}
 
-      {editing && (
+      {editing && auth.canEditControllers && (
         <ControllerDialog
           row={editing}
           all={rows}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            void qc.invalidateQueries({ queryKey: ["controllers"] });
+          }}
+        />
+      )}
+      {editing?.id && !auth.canEditControllers && (
+        <FieldbusDialog
+          key={editing.id}
+          row={editing as Controller}
           onClose={() => setEditing(null)}
           onSaved={() => {
             setEditing(null);
@@ -885,6 +900,62 @@ function ControllerDialog({
               Болих
             </Button>
             <Button type="submit" disabled={!ready || !commissionedOk || saving}>
+              {saving ? "Хадгалж байна…" : "Хадгалах"}
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** SRV админд: контроллерын зөвхөн Fieldbus холболтын тоо (бусад талбарыг өгөгдлийн сан ч хаана) */
+function FieldbusDialog({
+  row,
+  onClose,
+  onSaved,
+}: {
+  row: Controller;
+  onClose: () => void;
+  onSaved: () => void;
+}) {
+  const [v, setV] = useState(() => ioFormValues(row));
+  const [saving, setSaving] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    const payload = Object.fromEntries(
+      FB_FIELDS.map((f) => [f, v[f].trim() === "" ? null : Math.max(0, Math.round(Number(v[f])))]),
+    ) as Record<(typeof FB_FIELDS)[number], number | null>;
+    const { error } = await supabase.from("controllers").update(payload).eq("id", row.id);
+    setSaving(false);
+    if (error) {
+      toast.error(
+        error.code === "42501"
+          ? "Энэ талбарыг засах эрх танд байхгүй байна."
+          : "Хадгалахад алдаа гарлаа: " + error.message,
+      );
+      return;
+    }
+    toast.success("Хадгалагдлаа.");
+    onSaved();
+  };
+  return (
+    <Dialog open onOpenChange={(o) => !o && !saving && onClose()}>
+      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle>Fieldbus засах: {row.tag}</DialogTitle>
+        </DialogHeader>
+        <form onSubmit={submit} className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            {locationLabel(row)}. Бусад талбарыг ASU инженер засна.
+          </p>
+          <FieldbusEditor values={v} onChange={(k, val) => setV((p) => ({ ...p, [k]: val }))} />
+          <div className="flex justify-end gap-2">
+            <Button type="button" variant="ghost" onClick={onClose} disabled={saving}>
+              Болих
+            </Button>
+            <Button type="submit" disabled={saving}>
               {saving ? "Хадгалж байна…" : "Хадгалах"}
             </Button>
           </div>

@@ -586,6 +586,7 @@ export type Database = {
           name: string | null
           notes: string | null
           os: string | null
+          owner_system: string | null
           powered_on: boolean | null
           rack: string | null
           ram_gb: number | null
@@ -624,6 +625,7 @@ export type Database = {
           name?: string | null
           notes?: string | null
           os?: string | null
+          owner_system?: string | null
           powered_on?: boolean | null
           rack?: string | null
           ram_gb?: number | null
@@ -661,6 +663,7 @@ export type Database = {
           name?: string | null
           notes?: string | null
           os?: string | null
+          owner_system?: string | null
           powered_on?: boolean | null
           rack?: string | null
           ram_gb?: number | null
@@ -1013,7 +1016,6 @@ export type Database = {
         | "gtr_editor"
         | "fas_editor"
         | "srv_editor"
-        | "hw_editor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1152,7 +1154,6 @@ export const Constants = {
         "gtr_editor",
         "fas_editor",
         "srv_editor",
-        "hw_editor",
       ],
     },
   },

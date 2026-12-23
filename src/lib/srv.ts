@@ -3,7 +3,7 @@ import { SECTIONS, STATUSES, SUB_SECTIONS, statusLabel } from "@/lib/equipment";
 import { mainEquipmentOptions } from "@/lib/main-equipments";
 
 /**
- * Сервер, VM-ийг SRV инженер (Tag: SRV-…), станц, HMI-г ASU HW инженер (Tag: ASU-…) хариуцна.
+ * Сервер, VM-ийг SRV админ (Tag: SRV-…), станц, HMI-г ASU инженер (Tag: ASU-…) хариуцна.
  * SRV — ҮТ-ийн физик сервер, виртуаль сервер, ажлын станц (public.ot_computers).
  * Гурвуулаа нэг хүснэгтэд, `grp`-ээр ялгана. Сервер дата төвд байрлаж `serves` хэсгүүдэд үйлчилнэ;
  * станц БҮ-ийн хэсэг / дэд хэсэг дээр байрлана.
@@ -19,6 +19,8 @@ export type SrvItem = {
   name: string | null;
   /** Үүрэг / систем */
   role: string | null;
+  /** Сервер, VM-ийн харьяалах систем (SRV_SYSTEMS); станц үргэлж ASU тул хоосон */
+  owner_system: string | null;
   /** Станцын байрлал */
   section: string | null;
   sub_section: string | null;
@@ -101,6 +103,22 @@ export const SRV_KINDS: Record<SrvGroup, { code: string; label: string }[]> = {
 export const srvKindLabel = (i: Pick<SrvItem, "grp" | "kind">) =>
   SRV_KINDS[i.grp].find((k) => k.code === i.kind)?.label ?? i.kind;
 export const srvGroupLabel = (g: SrvGroup) => SRV_GROUPS.find((x) => x.code === g)?.label ?? g;
+
+/** Харьяалах систем: ҮТ-ийн серверт БТАХ-аас гадна бусад системийн сервер ажилладаг */
+export const SRV_SYSTEMS = [
+  { code: "ASU", label: "БТАХ — процессийн удирдлага" },
+  { code: "FAS", label: "Галын систем" },
+  { code: "MTS", label: "Уулын тээврийн систем" },
+  { code: "RSL", label: "РСЭЛ" },
+  { code: "COM", label: "Дундын дэд бүтэц" },
+  { code: "OTH", label: "Бусад" },
+];
+export const systemOf = (i: Pick<SrvItem, "grp" | "owner_system">) =>
+  i.grp === "station" ? "ASU" : i.owner_system;
+export const srvSystemLabel = (i: Pick<SrvItem, "grp" | "owner_system">) => {
+  const code = systemOf(i);
+  return code ? (SRV_SYSTEMS.find((s) => s.code === code)?.label ?? code) : null;
+};
 
 /** "IFO-S5" хэлбэрийн бүх хэсэг-дэд хэсэг (MNU-ийн RIP-гүй) */
 export const SRV_AREAS = SECTIONS.filter((s) => s.code !== "RIP").flatMap((s) =>
@@ -215,7 +233,8 @@ export function srvToCsv(rows: SrvItem[]) {
     "Бүлэг",
     "Төрөл",
     "Нэр (hostname)",
-    "Үүрэг / систем",
+    "Харьяалах систем",
+    "Үүрэг",
     "Хэсэг",
     "Дэд хэсэг",
     "Үндсэн тоног төхөөрөмж",
@@ -255,6 +274,7 @@ export function srvToCsv(rows: SrvItem[]) {
         srvGroupLabel(i.grp),
         srvKindLabel(i),
         i.name,
+        srvSystemLabel(i),
         i.role,
         i.section,
         i.sub_section,

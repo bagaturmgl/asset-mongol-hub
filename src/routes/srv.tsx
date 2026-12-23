@@ -51,6 +51,9 @@ import {
   SRV_GROUPS,
   SRV_KINDS,
   SRV_STATUSES,
+  SRV_SYSTEMS,
+  srvSystemLabel,
+  systemOf,
   areasOf,
   buildSrvTag,
   dependentsOf,
@@ -138,10 +141,11 @@ function SrvPage() {
   const [tab, setTab] = useState<SrvGroup>("station");
   const [search, setSearch] = useState("");
   const [area, setArea] = useState(ALL);
+  const [system, setSystem] = useState(ALL);
   const [editing, setEditing] = useState<Partial<SrvItem> | null>(null);
   const [deleting, setDeleting] = useState<SrvItem | null>(null);
-  // Сервер, VM — SRV инженер; станц, HMI — ASU HW инженер; DCS/PLC инженер хоёуланг
-  const canEdit = (g: SrvGroup) => (g === "station" ? auth.canEditHw : auth.canEditSrv);
+  // Сервер, VM — SRV админ; станц, HMI — ASU инженер
+  const canEdit = (g: SrvGroup) => (g === "station" ? auth.canEditStations : auth.canEditSrv);
 
   const q = useQuery({
     queryKey: ["srv-items"],
@@ -158,10 +162,12 @@ function SrvPage() {
   const terms = search.toLowerCase().split(/\s+/).filter(Boolean);
   const shown = items.filter((i) => {
     if (area !== ALL && !inArea(i, area)) return false;
+    if (system !== ALL && (systemOf(i) ?? NONE) !== system) return false;
     const text = [
       i.tag,
       i.name,
       srvKindLabel(i),
+      srvSystemLabel(i),
       i.role,
       i.location,
       mainLabel(i),
@@ -280,8 +286,8 @@ function SrvPage() {
               <div>
                 <h2 className="text-xl font-semibold tracking-tight">SRV — ҮТ сервер, станц</h2>
                 <p className="text-sm text-muted-foreground">
-                  Сервер — дата төвд, SRV инженер. Ажлын станц, HMI — БҮ-ийн хэсгүүд дээр, ASU HW
-                  инженер.
+                  Сервер — дата төвд, SRV админ хариуцна. Ажлын станц, HMI — БҮ-ийн хэсгүүд дээр,
+                  ASU инженер хариуцна.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -376,6 +382,20 @@ function SrvPage() {
                       </SelectItem>
                     )),
                   ])}
+                </SelectContent>
+              </Select>
+              <Select value={system} onValueChange={(x) => x && setSystem(x)}>
+                <SelectTrigger className="w-full sm:w-64" aria-label="Харьяалах системээр шүүх">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value={ALL}>Бүх систем</SelectItem>
+                  {SRV_SYSTEMS.map((s) => (
+                    <SelectItem key={s.code} value={s.code}>
+                      {s.label}
+                    </SelectItem>
+                  ))}
+                  <SelectItem value={NONE}>Тодорхойгүй</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -526,7 +546,8 @@ const STATION_COLS: Col[] = [
 const SERVER_COLS: Col[] = [
   ["Нэр", (i) => i.name ?? "—"],
   ["Төрөл", (i) => srvKindLabel(i)],
-  ["Үүрэг / систем", roleCell],
+  ["Харьяалах систем", (i) => srvSystemLabel(i) ?? "—"],
+  ["Үүрэг", roleCell],
   ["Үйлчилдэг хэсэг", (i) => i.serves ?? "—"],
   ["Загвар", (i) => [i.manufacturer, i.model].filter(Boolean).join(" ") || "—"],
   ["Үйлдлийн систем", (i) => <Os os={i.os} />],
@@ -538,7 +559,8 @@ const VM_COLS: Col[] = [
   ["Нэр", (i) => i.name ?? "—"],
   ["Төрөл", (i) => srvKindLabel(i)],
   ["Хост", (i) => i.host ?? "—"],
-  ["Үүрэг / систем", roleCell],
+  ["Харьяалах систем", (i) => srvSystemLabel(i) ?? "—"],
+  ["Үүрэг", roleCell],
   ["Үйлчилдэг хэсэг", (i) => i.serves ?? "—"],
   ["Үйлдлийн систем", (i) => <Os os={i.os} />],
   ["Хүчин чадал", hw],
@@ -751,6 +773,7 @@ function ItemDialog({
   const [main, setMain] = useState(row.main_equipment ?? NONE);
   const [power, setPower] = useState(row.powered_on == null ? NONE : row.powered_on ? "on" : "off");
   const [status, setStatus] = useState(row.status ?? "active");
+  const [owner, setOwner] = useState(row.owner_system ?? NONE);
   const [saving, setSaving] = useState(false);
   const set = (k: StrKey | NumKey, val: string) => setV((p) => ({ ...p, [k]: val }));
 
@@ -832,6 +855,7 @@ function ItemDialog({
       tag,
       ...place,
       name: s("name"),
+      owner_system: station || owner === NONE ? null : owner,
       role: s("role"),
       location: s("location"),
       rack: s("rack"),
@@ -962,7 +986,20 @@ function ItemDialog({
               </>
             )}
             <F label={vm ? "VM нэр" : "Нэр (hostname)"}>{In("name", vm ? "ecs-hist-01" : "")}</F>
-            <F label="Үүрэг / систем" wide>
+            {!station && (
+              <F label="Харьяалах систем">
+                <Pick
+                  value={owner}
+                  onChange={setOwner}
+                  disabled={ro}
+                  options={[
+                    [NONE, "Тодорхойгүй"],
+                    ...SRV_SYSTEMS.map((s): [string, string] => [s.code, s.label]),
+                  ]}
+                />
+              </F>
+            )}
+            <F label={station ? "Үүрэг / систем" : "Үүрэг"} wide>
               {In("role", "НБХ 5-р секцийн процессийн удирдлага")}
             </F>
             {vm && (
